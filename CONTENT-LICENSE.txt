@@ -1,0 +1,15 @@
+Content license
+
+Copyright (c) 2026 Nick Mast. All rights reserved.
+
+The MIT License in LICENSE applies to the website source code and technical
+project documentation, not to the following original content owned by
+Nick Mast:
+
+- Blog articles and their accompanying original media in src/content/blog/.
+- Personal photographs and personal branding, wherever stored.
+
+Unless expressly licensed otherwise, no permission is granted to reproduce,
+redistribute, republish, or adapt this content without prior written
+permission, except as permitted by applicable law or applicable platform
+terms. Third-party material remains subject to its respective license.

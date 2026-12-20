@@ -1,0 +1,56 @@
+---
+import { SITE } from '../consts';
+
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+	<div class="inner">
+		<p>&copy; {year} {SITE.author}. Original articles and media: all rights reserved.</p>
+		<nav aria-label="Footer">
+			<ul>
+				<li><a href="/rss.xml">RSS feed</a></li>
+				<li><a href="/about/#privacy">Privacy</a></li>
+			</ul>
+		</nav>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--color-border);
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		max-width: var(--page-width);
+		margin: 0 auto;
+		padding: 1.5rem var(--gutter) 2rem;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	ul {
+		display: flex;
+		gap: 1.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		color: var(--color-muted);
+	}
+
+	a:hover {
+		color: var(--color-accent);
+	}
+</style>

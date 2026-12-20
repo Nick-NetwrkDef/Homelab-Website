@@ -1,0 +1,80 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { getFeaturedProjects } from '../lib/projects';
+
+const latestPosts = (await getPublishedPosts()).slice(0, 5);
+const featuredProjects = await getFeaturedProjects();
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+	<section class="intro" aria-labelledby="intro-heading">
+		{/* The header already shows the site name; the heading stays for screen readers. */}
+		<h1 id="intro-heading" class="visually-hidden">{SITE.title}</h1>
+		<p class="lead">{SITE.description}</p>
+		<p class="intro-text">
+			I'm Nick Mast, a developer and the founder of NetworkDefender Security. I use my own projects,
+			from a three-node homelab to isolated sandboxes for AI coding agents, to explore how AI agents
+			work and how to secure the infrastructure they run on. This is where I write up what I learn.
+		</p>
+		<p><a href="/about/">More about me</a></p>
+	</section>
+
+	<section class="page-section" aria-labelledby="projects-heading">
+		<div class="section-header">
+			<h2 id="projects-heading">Selected projects</h2>
+			<a href="/projects/">All projects</a>
+		</div>
+		{
+			featuredProjects.length > 0 ? (
+				<ul class="card-grid">
+					{featuredProjects.map((project) => (
+						<li>
+							<ProjectCard project={project} headingLevel={3} />
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="empty-state">No projects are listed yet.</p>
+			)
+		}
+	</section>
+
+	<section class="page-section" aria-labelledby="articles-heading">
+		<div class="section-header">
+			<h2 id="articles-heading">Latest articles</h2>
+			<a href="/blog/">All articles</a>
+		</div>
+		{
+			latestPosts.length > 0 ? (
+				<ul class="plain-list">
+					{latestPosts.map((post) => (
+						<li>
+							<ArticleCard
+								href={`/blog/${post.id}/`}
+								title={post.data.title}
+								description={post.data.description}
+								date={post.data.pubDate}
+								tags={post.data.tags}
+								headingLevel={3}
+							/>
+						</li>
+					))}
+				</ul>
+			) : (
+				<div class="empty-state">
+					<p>No articles are published yet.</p>
+				</div>
+			)
+		}
+	</section>
+</BaseLayout>
+
+<style>
+	.intro-text {
+		max-width: var(--measure);
+	}
+</style>

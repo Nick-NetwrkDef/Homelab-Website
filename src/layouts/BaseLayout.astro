@@ -1,0 +1,64 @@
+---
+/**
+ * Page shell shared by every route: skip link, placeholder notice, header,
+ * main landmark and footer.
+ */
+import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { PLACEHOLDERS, SITE } from '../consts';
+
+type Props = HeadProps;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+	<head>
+		<BaseHead {...Astro.props} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		{
+			PLACEHOLDERS.length > 0 && (
+				<p class="preview-notice" data-preview-notice>
+					<strong>Local preview.</strong> This build contains placeholder content and is not
+					ready for publication.
+				</p>
+			)
+		}
+		<Header />
+		<main id="main-content" tabindex="-1">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.skip-link {
+		position: absolute;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 10;
+		padding: 0.6rem 1rem;
+		border-radius: var(--radius);
+		background: var(--color-text);
+		color: var(--color-bg);
+		font-weight: 600;
+		transform: translateY(-200%);
+	}
+
+	.skip-link:focus {
+		transform: none;
+	}
+
+	.preview-notice {
+		margin: 0;
+		padding: 0.5rem var(--gutter);
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font-size: 0.875rem;
+		text-align: center;
+	}
+</style>

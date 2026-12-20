@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Social preview image: the "nm." monogram from public/favicon.svg, drawn as paths (no text, so it renders identically everywhere). -->
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <g transform="translate(375 91) scale(14)">
+    <path d="M3.5 21.5V10.5M3.5 13.4a2.9 2.9 0 0 1 5.8 0v8.1M13.5 21.5V10.5M13.5 13.2a2.7 2.7 0 0 1 5.4 0v8.3M18.9 13.2a2.7 2.7 0 0 1 5.4 0v8.3" fill="none" stroke="#e6edf3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="28.1" cy="21" r="1.7" fill="#6cb6ff"/>
+  </g>
+  <rect x="0" y="606" width="1200" height="24" fill="#6cb6ff"/>
+</svg>

@@ -1,0 +1,45 @@
+---
+/**
+ * Navigation link. Marks the current page with aria-current="page" and the
+ * current section (e.g. an article under /blog/) with a visual style only.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+
+const { href, class: className, ...props } = Astro.props;
+
+const normalise = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const current = normalise(Astro.url.pathname);
+const target = normalise(href);
+const isCurrentPage = current === target;
+const isCurrentSection = !isCurrentPage && target !== '/' && current.startsWith(target);
+---
+
+<a
+	href={href}
+	class:list={[className, { active: isCurrentPage || isCurrentSection }]}
+	aria-current={isCurrentPage ? 'page' : undefined}
+	{...props}
+>
+	<slot />
+</a>
+
+<style>
+	a {
+		display: inline-block;
+		padding: 0.35rem 0.2rem;
+		color: var(--color-text);
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
+	}
+
+	a:hover {
+		color: var(--color-accent);
+	}
+
+	a.active {
+		border-bottom-color: var(--color-accent);
+		font-weight: 600;
+	}
+</style>

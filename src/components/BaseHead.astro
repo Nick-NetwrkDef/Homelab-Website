@@ -1,0 +1,76 @@
+---
+/**
+ * Document <head> shared by every page: character set, viewport, theme
+ * bootstrap, title, description, robots policy, canonical URL, icons, feed
+ * and sitemap discovery, and social (Open Graph) metadata.
+ *
+ * Indexing: pages are indexable only in production builds
+ * (SITE_INDEXABLE=true) and only if the page is not marked noindex.
+ * Astro escapes every attribute value, so metadata is safe from injection.
+ */
+import '../styles/global.css';
+import { SITE } from '../consts';
+
+export interface Props {
+	title: string;
+	description: string;
+	/** Social preview image in public/ (root-relative path). */
+	image?: { src: string; alt: string; width: number; height: number };
+	/** Exclude this page from search indexes (404, draft preview). */
+	noindex?: boolean;
+	/** Article metadata for Open Graph. */
+	article?: { publishedTime?: Date; modifiedTime?: Date; tags?: readonly string[] };
+}
+
+const DEFAULT_IMAGE = {
+	src: '/social/default.png',
+	alt: `${SITE.title} logo`,
+	width: 1200,
+	height: 630,
+};
+
+const { title, description, image = DEFAULT_IMAGE, noindex = false, article } = Astro.props;
+const site = Astro.site!;
+const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
+const canonicalURL = new URL(Astro.url.pathname, site);
+const robots = !__SITE_INDEXABLE__ ? 'noindex, nofollow' : noindex ? 'noindex' : undefined;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<script is:inline src="/theme.js"></script>
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
+{!noindex && <link rel="canonical" href={canonicalURL} />}
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', site)} />
+{__SITE_INDEXABLE__ && <link rel="sitemap" href="/sitemap-index.xml" />}
+
+<meta property="og:site_name" content={SITE.title} />
+<meta property="og:locale" content={SITE.locale.replace('-', '_')} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonicalURL} />}
+<meta property="og:image" content={new URL(image.src, site)} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+<meta property="og:image:alt" content={image.alt} />
+{
+	article?.publishedTime && (
+		<meta property="article:published_time" content={article.publishedTime.toISOString()} />
+	)
+}
+{
+	article?.modifiedTime && (
+		<meta property="article:modified_time" content={article.modifiedTime.toISOString()} />
+	)
+}
+{article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+<meta name="twitter:card" content="summary_large_image" />

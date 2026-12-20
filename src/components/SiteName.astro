@@ -1,0 +1,18 @@
+---
+/**
+ * The site name, with a trailing full stop drawn in the accent colour
+ * ("nm." shows a blue "."). Renders inline inside the caller's element.
+ */
+import { SITE } from '../consts';
+
+const hasDot = SITE.title.endsWith('.');
+const name = hasDot ? SITE.title.slice(0, -1) : SITE.title;
+---
+
+{name}{hasDot && <span class="dot">.</span>}
+
+<style>
+	.dot {
+		color: var(--color-accent);
+	}
+</style>

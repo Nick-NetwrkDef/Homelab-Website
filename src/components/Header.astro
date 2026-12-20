@@ -1,0 +1,70 @@
+---
+import { NAV_LINKS } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import SiteName from './SiteName.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="site-header">
+	<div class="inner">
+		<a class="site-title" href="/"><SiteName /></a>
+		<div class="controls">
+			<nav aria-label="Main">
+				<ul>
+					{
+						NAV_LINKS.map((link) => (
+							<li>
+								<HeaderLink href={link.href}>{link.label}</HeaderLink>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+			<ThemeToggle />
+		</div>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-bg);
+	}
+
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		max-width: var(--page-width);
+		margin: 0 auto;
+		padding: 0.85rem var(--gutter);
+	}
+
+	.site-title {
+		font-weight: 700;
+		font-size: 1.1rem;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.site-title:hover {
+		color: var(--color-accent);
+	}
+
+	.controls {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+</style>

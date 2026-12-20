@@ -1,0 +1,28 @@
+---
+import ProjectCard from '../../components/ProjectCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Selected engineering projects.">
+	<h1>Projects</h1>
+	<p class="lead">
+		The projects I use to put what I learn into practice: security monitoring and detection
+		engineering, homelab infrastructure, and isolated sandboxes for AI coding agents.
+	</p>
+	{
+		projects.length > 0 ? (
+			<ul class="card-grid">
+				{projects.map((project) => (
+					<li>
+						<ProjectCard project={project} />
+					</li>
+				))}
+			</ul>
+		) : (
+			<p class="empty-state">No projects are listed yet.</p>
+		)
+	}
+</BaseLayout>

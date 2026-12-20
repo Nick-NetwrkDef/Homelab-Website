@@ -1,0 +1,36 @@
+---
+import ArticleCard from '../../components/ArticleCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="Blog" description="All published articles, newest first.">
+	<h1>Blog</h1>
+	<p class="lead">Technical articles, newest first.</p>
+	{
+		posts.length > 0 ? (
+			<ul class="plain-list">
+				{posts.map((post) => (
+					<li>
+						<ArticleCard
+							href={`/blog/${post.id}/`}
+							title={post.data.title}
+							description={post.data.description}
+							date={post.data.pubDate}
+							tags={post.data.tags}
+						/>
+					</li>
+				))}
+			</ul>
+		) : (
+			<div class="empty-state" data-empty-archive>
+				<p>No articles are published yet.</p>
+				<p>
+					New articles will appear here and in the <a href="/rss.xml">RSS feed</a>.
+				</p>
+			</div>
+		)
+	}
+</BaseLayout>

@@ -1,0 +1,11 @@
+title: OpenShell AI coding sandbox
+summary: A reproducible development environment for running AI coding agents in isolated NVIDIA OpenShell sandboxes, with a custom Docker image, scoped network policies and persistent agent configuration, without host-level access or production credentials.
+status: Complete · Public repository
+tags: [ai-agents, sandboxing, docker]
+links:
+  - label: Repository on GitHub
+    url: https://github.com/Nick-NetwrkDef/OpenShell_Config
+featured: true
+order: 3
+details:
+  - It also supports disposable PostgreSQL integration tests.

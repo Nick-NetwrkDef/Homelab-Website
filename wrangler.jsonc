@@ -1,0 +1,23 @@
+// Cloudflare Workers configuration. Assets-only: no
+// Worker code (no "main"), no bindings, no secrets. Nothing here deploys by
+// itself; deployment needs the owner's approval and Cloudflare connection
+// (docs/deployment.md).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Proposed name; confirm it is unique in the owner's Cloudflare account.
+  "name": "personal-website",
+  // Pinned on purpose; change it only in a reviewed commit.
+  "compatibility_date": "2026-12-12",
+  // No *.workers.dev address and no per-version preview URLs: the site is
+  // served only from the approved custom domain (added once it is chosen).
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    // The output of `npm run build:release`.
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with status 404 (not a soft 404).
+    "not_found_handling": "404-page",
+    // /about and /about/index.html redirect to /about/.
+    "html_handling": "auto-trailing-slash"
+  }
+}

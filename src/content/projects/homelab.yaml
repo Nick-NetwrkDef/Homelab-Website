@@ -1,0 +1,14 @@
+title: Homelab
+summary: A three-node infrastructure environment for running my applications and learning how distributed systems operate in practice. In use today are Proxmox VE, segmented networking and tested backup and recovery; next come Ansible, OpenTofu and cloud-init.
+status: In development · Public repository
+tags: [homelab, infrastructure, proxmox]
+links:
+  - label: Repository on GitHub
+    url: https://github.com/Nick-NetwrkDef/Homelab
+featured: true
+order: 2
+details:
+  - The repository documents the architecture, the implementation roadmap and the reasoning behind technical decisions.
+  - "In use: Proxmox VE, segmented networking, virtualization, and tested backup and recovery workflows."
+  - "Next: Ansible-based cluster creation and validation, followed by infrastructure provisioning with OpenTofu and cloud-init."
+  - "Planned: K3s, Cilium, Hubble, Tetragon, and an AI agent for homelab monitoring."

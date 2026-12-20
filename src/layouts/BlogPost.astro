@@ -1,0 +1,199 @@
+---
+/**
+ * Article layout: title, description, dates, tags, optional series context,
+ * and the rendered Markdown body in a reading-width column.
+ */
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	/** Entry ID (the URL slug). */
+	id: string;
+	title: string;
+	description: string;
+	pubDate?: Date;
+	updatedDate?: Date;
+	tags?: readonly string[];
+	series?: string;
+	seriesOrder?: number;
+	/** All visible parts of the series, in order, including this article. */
+	seriesPosts?: readonly { id: string; title: string }[];
+	/** True for a draft or future-dated article shown in local draft preview. */
+	unpublished?: boolean;
+	/** The project this article is about, linked to its project page. */
+	project?: { id: string; title: string };
+}
+
+const {
+	id,
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	tags = [],
+	series,
+	seriesOrder,
+	seriesPosts = [],
+	unpublished = false,
+	project,
+} = Astro.props;
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	noindex={unpublished}
+	article={{ publishedTime: pubDate, modifiedTime: updatedDate, tags }}
+>
+	<article class="article">
+		{
+			unpublished && (
+				<p class="draft-notice" role="note" data-draft-preview>
+					<strong>Draft preview.</strong> This article is not published: it is a draft or has a
+					future date. Only the local <code>npm run dev:drafts</code> server shows it.
+				</p>
+			)
+		}
+		<header class="article-header">
+			{
+				series && (
+					<p class="series">
+						{seriesOrder ? `Part ${seriesOrder} of the series` : 'Part of the series'}{' '}
+						<strong>{series}</strong>
+					</p>
+				)
+			}
+			{
+				project && (
+					<p class="series">
+						Project: <a href={`/projects/${project.id}/`}>{project.title}</a>
+					</p>
+				)
+			}
+			<h1>{title}</h1>
+			<p class="lead">{description}</p>
+			{
+				(pubDate || updatedDate) && (
+					<p class="meta">
+						{pubDate && (
+							<span>
+								Published <FormattedDate date={pubDate} />
+							</span>
+						)}
+						{updatedDate && (
+							<span>
+								Updated <FormattedDate date={updatedDate} />
+							</span>
+						)}
+					</p>
+				)
+			}
+			{
+				tags.length > 0 && (
+					<ul class="tag-list" aria-label="Tags">
+						{tags.map((tag) => (
+							<li class="tag-pill">{tag}</li>
+						))}
+					</ul>
+				)
+			}
+		</header>
+
+		<div class="prose">
+			<slot />
+		</div>
+
+		{
+			series && seriesPosts.length > 1 && (
+				<nav class="series-nav" aria-labelledby="series-nav-heading">
+					<h2 id="series-nav-heading">
+						Series: {series}
+					</h2>
+					<ol>
+						{seriesPosts.map((part) => (
+							<li>
+								{part.id === id ? (
+									<span aria-current="page">{part.title}</span>
+								) : (
+									<a href={`/blog/${part.id}/`}>{part.title}</a>
+								)}
+							</li>
+						))}
+					</ol>
+				</nav>
+			)
+		}
+
+		<footer class="article-footer">
+			<a href="/blog/">All articles</a>
+		</footer>
+	</article>
+</BaseLayout>
+
+<style>
+	/* One centred reading column, like the About page. */
+	.article {
+		max-width: var(--measure);
+		margin-inline: auto;
+	}
+
+	.article-header {
+		margin-bottom: 2rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.article-header .lead {
+		margin-bottom: 0.75rem;
+	}
+
+	.series {
+		margin: 0 0 0.5rem;
+		font-size: 0.9rem;
+		color: var(--color-muted);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		margin: 0 0 0.75rem;
+		font-size: 0.9rem;
+		color: var(--color-muted);
+	}
+
+	.draft-notice {
+		margin: 0 0 1.5rem;
+		padding: 0.75rem 1rem;
+		border: 2px dashed var(--color-accent);
+		border-radius: var(--radius);
+	}
+
+	.series-nav {
+		margin-top: 2.5rem;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
+	.series-nav h2 {
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
+	}
+
+	.series-nav ol {
+		margin: 0;
+		padding-left: 1.5rem;
+	}
+
+	.series-nav [aria-current] {
+		font-weight: 600;
+	}
+
+	.article-footer {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-border);
+	}
+</style>

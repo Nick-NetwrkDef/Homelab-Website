@@ -1,0 +1,50 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies (no trailing slash: a symlinked node_modules must be ignored too)
+node_modules
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# environment variables and local secrets (never commit real values)
+.env
+.env.*
+!.env.example
+.envrc
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# Local npm credentials and Git backups
+.npmrc
+*.bundle
+
+# Cloudflare / Wrangler local state
+.wrangler/
+
+# tooling caches and test output
+.cache/
+.eslintcache
+.stylelintcache
+coverage/
+playwright-report/
+test-results/
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/

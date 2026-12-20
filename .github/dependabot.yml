@@ -1,0 +1,30 @@
+# Dependency update proposals. Each update arrives as a
+# pull request that must pass CI and be reviewed; nothing merges by itself.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Wait a week after a release before proposing it, so a compromised or
+    # broken release is more likely to be caught upstream first.
+    cooldown:
+      default-days: 7
+    groups:
+      astro:
+        patterns:
+          - astro
+          - '@astrojs/*'
+    ignore:
+      # `astro check` (Astro 7.5) refuses TypeScript 7.
+      - dependency-name: typescript
+        versions:
+          - '>=7'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

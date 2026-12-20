@@ -1,0 +1,46 @@
+{
+  "name": "personal-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "^24.24.0",
+    "npm": "^11.21.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:drafts": "astro dev --mode drafts",
+    "build": "node scripts/check-content.mjs && astro build",
+    "build:release": "node scripts/release-check.mjs && npm run build && node scripts/verify-build.mjs --release",
+    "verify:build": "node scripts/verify-build.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "links:external": "node scripts/check-external-links.mjs",
+    "demo:pipeline": "node scripts/demo-pipeline.mjs",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check && node scripts/check-content.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\"",
+    "test:browser": "node --test --test-concurrency=1 \"tests/browser/*.spec.mjs\"",
+    "test:deploy": "node --test --test-concurrency=1 \"tests/deploy/*.spec.mjs\""
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2",
+    "typescript": "~6.0.3",
+    "wrangler": "4.173.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true
+  }
+}

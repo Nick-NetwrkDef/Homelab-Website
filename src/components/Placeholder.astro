@@ -1,0 +1,60 @@
+---
+/**
+ * Marks content that is a local stand-in for owner-supplied information.
+ * Renders a visible "Placeholder" label, so readers and screenshots cannot
+ * mistake it for a real claim. The data-placeholder attribute lets the release
+ * build detect leftovers (Phase 4). Remove the component when the owner
+ * supplies the real content.
+ */
+interface Props {
+	/** Visible label, e.g. "Placeholder biography". */
+	label?: string;
+	/** Render inline (<span>) instead of as a block (<div>). */
+	inline?: boolean;
+}
+
+const { label = 'Placeholder', inline = false } = Astro.props;
+const Tag = inline ? 'span' : 'div';
+---
+
+<Tag class:list={['placeholder', { inline }]} data-placeholder>
+	<strong class="placeholder-label">{label}</strong>
+	<slot />
+</Tag>
+
+<style>
+	.placeholder {
+		display: block;
+		max-width: var(--measure);
+		margin: 0 0 1.25rem;
+		padding: 0.9rem 1rem;
+		border: 2px dashed var(--color-border);
+		border-radius: var(--radius);
+		color: var(--color-muted);
+	}
+
+	.placeholder.inline {
+		display: inline;
+		margin: 0;
+		padding: 0 0.3rem;
+		border-width: 1px;
+	}
+
+	.placeholder-label {
+		display: block;
+		margin-bottom: 0.35rem;
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-text);
+	}
+
+	.inline .placeholder-label {
+		display: inline;
+		margin: 0 0.35rem 0 0;
+	}
+
+	.placeholder > :global(:last-child) {
+		margin-bottom: 0;
+	}
+</style>

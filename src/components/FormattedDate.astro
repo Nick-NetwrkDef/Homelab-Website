@@ -1,0 +1,25 @@
+---
+/**
+ * Formats a date for display. Article dates are date-only values stored as
+ * UTC midnight, so they are always formatted in UTC; otherwise a build
+ * machine west of UTC would show the previous day.
+ */
+import { SITE } from '../consts';
+
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<time datetime={date.toISOString().slice(0, 10)}>
+	{
+		date.toLocaleDateString(SITE.locale, {
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric',
+			timeZone: 'UTC',
+		})
+	}
+</time>

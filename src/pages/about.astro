@@ -1,0 +1,309 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Status lines come from the project files (src/content/projects/), so they
+// match the project cards and pages.
+async function statusOf(id: string) {
+	const project = await getEntry('projects', id);
+	if (!project) throw new Error(`About page: no project "${id}" in src/content/projects/.`);
+	return project.data.status;
+}
+const status = {
+	networkwatch: await statusOf('networkwatch'),
+	homelab: await statusOf('homelab'),
+	openshell: await statusOf('openshell-ai-coding-sandbox'),
+};
+
+// Keep each link on the same source line as the words around it: Astro drops
+// the whitespace at a line break next to an element, which runs words together.
+const focusAreas = ['AI and secure AI', 'Networking', 'Cybersecurity', 'Infrastructure', 'Backend engineering'];
+
+const technologies = [
+	['Backend', ['TypeScript', 'Node.js', 'Python', 'SQL', 'PostgreSQL', 'Event-driven systems']],
+	['Infrastructure', ['Linux', 'Docker', 'Proxmox VE', 'Networking', 'Backup and recovery']],
+	['Cloud and automation', ['AWS', 'Git', 'Ansible', 'OpenTofu', 'cloud-init']],
+	['Security', ['Network segmentation', 'Access controls', 'Workload isolation', 'Detection engineering']],
+	['AI', ['Coding agents', 'Agent sandboxing', 'Local inference', 'AI-assisted investigation']],
+	['Currently exploring', ['K3s', 'Cilium', 'Hubble', 'Tetragon', 'Kubernetes security']],
+] as const;
+
+const links = [
+	{ label: 'NetworkDefender Security', href: 'https://networkdefendersecurity.com/' },
+	{ label: 'Homelab architecture and roadmap', href: 'https://github.com/Nick-NetwrkDef/Homelab' },
+	{ label: 'OpenShell development environment', href: 'https://github.com/Nick-NetwrkDef/OpenShell_Config' },
+];
+---
+
+<BaseLayout
+	title="About"
+	description="Nick Mast: developer and founder of NetworkDefender Security, working on AI, secure AI, networking, cybersecurity and infrastructure."
+>
+	<article class="about">
+		<header class="intro">
+			<h1>Hey, I'm Nick Mast <span aria-hidden="true">👋</span></h1>
+			<ul class="tag-list focus" aria-label="Focus areas">
+				{focusAreas.map((area) => <li class="tag-pill">{area}</li>)}
+			</ul>
+			<p class="lead">
+				I'm a developer and the founder of <a href="https://networkdefendersecurity.com/">NetworkDefender Security</a>, where I work with small businesses on IT, cybersecurity and secure AI implementations.
+			</p>
+			<p>
+				I'm particularly interested in AI, secure AI systems, networking and cybersecurity. I want to
+				understand how AI agents work, how to build and secure the infrastructure they run on, and how
+				AI can be applied to security monitoring and investigations. I use my own projects to explore
+				these areas and put what I learn into practice.
+			</p>
+		</header>
+
+		<section aria-labelledby="building">
+			<h2 id="building">What I'm building</h2>
+			<ul class="builds">
+				<li class="build">
+					<h3 id="networkwatch">NetworkWatch</h3>
+					{status.networkwatch && <p class="status">{status.networkwatch}</p>}
+					<p>
+						A security monitoring platform that brings security events together for detection and
+						investigation. My current work focuses on backend architecture, event normalization,
+						multi-tenant data isolation and detection engineering, with AI-assisted investigation also
+						part of the broader design.
+					</p>
+				</li>
+				<li class="build">
+					<h3 id="homelab">Homelab</h3>
+					{status.homelab && <p class="status">{status.homelab}</p>}
+					<p>
+						A three-node infrastructure environment where I run my applications and learn how
+						distributed systems operate in practice. The repository documents the architecture, the
+						implementation roadmap and the reasoning behind technical decisions.
+					</p>
+					<dl class="roadmap">
+						<dt>In use</dt>
+						<dd>Proxmox VE, segmented networking, virtualization, and tested backup and recovery workflows</dd>
+						<dt>Next</dt>
+						<dd>Ansible-based cluster creation and validation, then infrastructure provisioning with OpenTofu and cloud-init</dd>
+						<dt>Planned</dt>
+						<dd>K3s, Cilium, Hubble, Tetragon, and an AI agent for homelab monitoring</dd>
+					</dl>
+					<p class="repo"><a href="https://github.com/Nick-NetwrkDef/Homelab">Homelab repository on GitHub</a></p>
+				</li>
+				<li class="build">
+					<h3 id="openshell-sandbox">OpenShell AI coding sandbox</h3>
+					{status.openshell && <p class="status">{status.openshell}</p>}
+					<p>
+						A reproducible development environment for running AI coding agents inside isolated
+						NVIDIA OpenShell sandboxes. It includes a custom Docker image, scoped network policies,
+						persistent agent configuration and support for disposable PostgreSQL integration tests.
+					</p>
+					<p>
+						The goal is to give coding agents a useful development environment without exposing
+						host-level access or production credentials.
+					</p>
+					<p class="repo"><a href="https://github.com/Nick-NetwrkDef/OpenShell_Config">OpenShell_Config repository on GitHub</a></p>
+				</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="technologies">
+			<h2 id="technologies">Technologies and areas of interest</h2>
+			<dl class="stack">
+				{
+					technologies.map(([area, tools]) => (
+						<div class="stack-row">
+							<dt>{area}</dt>
+							<dd>
+								<ul class="tag-list">
+									{tools.map((tool) => (
+										<li class="tag-pill">{tool}</li>
+									))}
+								</ul>
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</section>
+
+		<section aria-labelledby="learning">
+			<h2 id="learning">What I'm learning</h2>
+			<p>
+				I'm working toward a better understanding of distributed systems, infrastructure as code and
+				secure AI systems. I'm especially interested in how these areas intersect when an application
+				needs to process large amounts of data, operate reliably and maintain meaningful security
+				boundaries.
+			</p>
+			<p>
+				I document my homelab as I build it, so others can follow the implementation and understand
+				why particular design decisions were made.
+			</p>
+		</section>
+
+		<section aria-labelledby="elsewhere">
+			<h2 id="elsewhere">Find me</h2>
+			<ul class="find-me">
+				{
+					links.map((link) => (
+						<li>
+							<a href={link.href}>{link.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="site-notes" aria-labelledby="privacy">
+			<h2 id="privacy">Privacy</h2>
+			<p>
+				This site sets no cookies and loads no analytics, advertising or other third-party scripts.
+				If you choose a colour theme with the theme button, that choice is stored only in your
+				browser's local storage.
+			</p>
+		</section>
+	</article>
+</BaseLayout>
+
+<style>
+	/* One centred reading column. */
+	.about {
+		max-width: var(--measure);
+		margin-inline: auto;
+	}
+
+	.intro h1 {
+		margin-bottom: 1rem;
+	}
+
+	.focus {
+		margin-bottom: 1.75rem;
+	}
+
+	.lead {
+		color: var(--color-text);
+	}
+
+	section {
+		margin-top: 3.5rem;
+	}
+
+	h2 {
+		margin: 0 0 1.25rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Project cards */
+	.builds {
+		display: grid;
+		gap: 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.build {
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
+	.build h3 {
+		margin: 0 0 0.25rem;
+	}
+
+	.build > p,
+	.roadmap {
+		margin-bottom: 0.9rem;
+	}
+
+	.status {
+		font-size: 0.9rem;
+		color: var(--color-muted);
+	}
+
+	.roadmap {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.4rem 1rem;
+	}
+
+	.roadmap dt {
+		font-weight: 600;
+	}
+
+	.roadmap dd {
+		margin: 0;
+	}
+
+	.repo {
+		font-weight: 600;
+	}
+
+	/* Technologies: label column, then tag pills */
+	.stack {
+		display: grid;
+		gap: 0.9rem;
+		margin: 0;
+	}
+
+	.stack-row {
+		display: grid;
+		grid-template-columns: 11rem 1fr;
+		gap: 0.4rem 1rem;
+		align-items: baseline;
+	}
+
+	.stack dt {
+		font-weight: 600;
+	}
+
+	.stack dd {
+		margin: 0;
+	}
+
+	@media (max-width: 36rem) {
+		.stack-row,
+		.roadmap {
+			grid-template-columns: 1fr;
+		}
+
+		.roadmap dt:not(:first-child) {
+			margin-top: 0.4rem;
+		}
+	}
+
+	/* Find me: pill-shaped links */
+	.find-me {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.find-me a {
+		display: inline-block;
+		padding: 0.45rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.find-me a:hover {
+		border-color: var(--color-accent);
+	}
+
+	.site-notes {
+		font-size: 0.95rem;
+	}
+
+	.site-notes h2 {
+		font-size: 1.15rem;
+	}
+</style>

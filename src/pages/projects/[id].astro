@@ -1,0 +1,147 @@
+---
+/**
+ * One page per project: its summary, details and links, then every published
+ * article whose frontmatter `project` names it (newest first).
+ */
+import ArticleCard from '../../components/ArticleCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { checkProjectReferences, getProjectPosts, type Post } from '../../lib/posts';
+import { getProjects, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+	await checkProjectReferences();
+	const projects = await getProjects();
+	return Promise.all(
+		projects.map(async (project) => ({
+			params: { id: project.id },
+			props: { project, posts: await getProjectPosts(project.id) },
+		})),
+	);
+}
+
+interface Props {
+	project: Project;
+	posts: Post[];
+}
+
+const { project, posts } = Astro.props;
+const { title, summary, status, details, tags, links, placeholder } = project.data;
+---
+
+<BaseLayout title={title} description={summary}>
+	<article class="project" data-placeholder={placeholder ? '' : undefined}>
+		<p class="back"><a href="/projects/">All projects</a></p>
+		<h1>{title}</h1>
+		{status && <p class="status">{status}</p>}
+		<p class="lead">{summary}</p>
+		{details.map((paragraph) => <p>{paragraph}</p>)}
+		{
+			tags.length > 0 && (
+				<ul class="tag-list" aria-label="Tags">
+					{tags.map((tag) => (
+						<li class="tag-pill">{tag}</li>
+					))}
+				</ul>
+			)
+		}
+		{
+			links.length > 0 && (
+				<ul class="links">
+					{links.map((link) => (
+						<li>
+							<a href={link.url}>{link.label}</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		<section aria-labelledby="articles-heading">
+			<h2 id="articles-heading">Articles about {title}</h2>
+			{
+				posts.length > 0 ? (
+					<ul class="plain-list">
+						{posts.map((post) => (
+							<li>
+								<ArticleCard
+									href={`/blog/${post.id}/`}
+									title={post.data.title}
+									description={post.data.description}
+									date={post.data.pubDate}
+									tags={post.data.tags}
+									headingLevel={3}
+								/>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p class="empty-state">No articles about this project yet.</p>
+				)
+			}
+		</section>
+	</article>
+</BaseLayout>
+
+<style>
+	/* One centred reading column, like the About page and articles. */
+	.project {
+		max-width: var(--measure);
+		margin-inline: auto;
+	}
+
+	.back {
+		margin-bottom: 0.75rem;
+		font-size: 0.9rem;
+	}
+
+	h1 {
+		margin-bottom: 0.5rem;
+	}
+
+	.status {
+		margin-bottom: 1rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.lead {
+		color: var(--color-text);
+	}
+
+	.tag-list {
+		margin-bottom: 1.25rem;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.links a {
+		display: inline-block;
+		padding: 0.45rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		border-color: var(--color-accent);
+	}
+
+	section {
+		margin-top: 3rem;
+	}
+
+	h2 {
+		margin: 0 0 1.25rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+</style>

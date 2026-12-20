@@ -1,0 +1,8 @@
+title: NetworkWatch
+summary: A security monitoring platform that brings security events together for detection and investigation. Current work covers backend architecture, event normalization, multi-tenant data isolation and detection engineering.
+status: In development · Private repository
+tags: [security-monitoring, detection-engineering, backend]
+featured: true
+order: 1
+details:
+  - AI-assisted investigation is also part of the broader design.

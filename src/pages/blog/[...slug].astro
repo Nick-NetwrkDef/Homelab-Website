@@ -1,0 +1,39 @@
+---
+import { getEntry, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { getRoutablePosts, getSeriesPosts, isPublic, type Post } from '../../lib/posts';
+
+// Only published articles get a page (drafts too, in local draft preview).
+export async function getStaticPaths() {
+	const posts = await getRoutablePosts();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post, series: getSeriesPosts(post, posts) },
+	}));
+}
+
+interface Props {
+	post: Post;
+	series: Post[];
+}
+
+const { post, series } = Astro.props;
+const { Content } = await render(post);
+const project = post.data.project && (await getEntry(post.data.project));
+---
+
+<BlogPost
+	id={post.id}
+	title={post.data.title}
+	description={post.data.description}
+	pubDate={post.data.pubDate}
+	updatedDate={post.data.updatedDate}
+	tags={post.data.tags}
+	series={post.data.series}
+	seriesOrder={post.data.seriesOrder}
+	seriesPosts={series.map((p) => ({ id: p.id, title: p.data.title }))}
+	project={project ? { id: project.id, title: project.data.title } : undefined}
+	unpublished={!isPublic(post)}
+>
+	<Content />
+</BlogPost>
