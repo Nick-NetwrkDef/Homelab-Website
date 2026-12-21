@@ -4,14 +4,15 @@
 // (docs/deployment.md).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Proposed name; confirm it is unique in the owner's Cloudflare account.
-  "name": "personal-website",
+  // Match the Worker connected to this repository in Cloudflare Workers Builds.
+  "name": "homelab-website",
   // Pinned on purpose; change it only in a reviewed commit.
   "compatibility_date": "2026-12-12",
   // No *.workers.dev address and no per-version preview URLs: the site is
-  // served only from the approved custom domain (added once it is chosen).
+  // served only from the approved custom domain.
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "nickmast.dev", "custom_domain": true }],
   "assets": {
     // The output of `npm run build:release`.
     "directory": "./dist",
