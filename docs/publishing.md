@@ -13,7 +13,7 @@ Treat every tracked file, branch and commit as public. Original articles and acc
    npm run dev:drafts -- --host 127.0.0.1 --port 4321
    ```
 
-   Drafts and future-dated articles are available at their individual URLs with noindex, not in public listings or feeds.
+   Drafts and future-dated articles are available at their individual URLs with noindex, not in public listings or feeds. After the protected hosted preview setup is approved, use the Access-protected branch preview link and append `/blog/<slug>/` to review drafts remotely. The separate `npm run build:preview` output is `dist-preview/`; never deploy it as production.
 
 ## Article frontmatter
 

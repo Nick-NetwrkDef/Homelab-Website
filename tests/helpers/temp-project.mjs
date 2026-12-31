@@ -11,7 +11,7 @@ import path from 'node:path';
 
 export const repoRoot = path.resolve(import.meta.dirname, '..', '..');
 const CACHE_DIRS = new Set(['.astro', '.vite', '.cache']);
-const COPY = ['.nvmrc', 'astro.config.mjs', 'site.config.mjs', 'wrangler.jsonc', 'package.json', 'tsconfig.json', 'public', 'src', 'scripts'];
+const COPY = ['.nvmrc', 'astro.config.mjs', 'site.config.mjs', 'wrangler.jsonc', 'wrangler.preview.jsonc', 'package.json', 'tsconfig.json', 'public', 'src', 'scripts'];
 
 /**
  * @param {object} options
@@ -113,6 +113,9 @@ export function childEnv(extra = {}) {
 	delete env.CLAUDECODE;
 	delete env.SITE_INDEXABLE;
 	delete env.SITE_ORIGIN;
+	delete env.SITE_PREVIEW_BUILD;
+	delete env.WORKERS_CI;
+	delete env.WORKERS_CI_BRANCH;
 	return { ...env, ASTRO_TELEMETRY_DISABLED: '1', ...extra };
 }
 

@@ -53,7 +53,7 @@ The overrides are restricted to these dependency chains; no audit gate or securi
 ## Routine checks
 
 - Quarterly: run `npm run build && npm run links:external`. Investigate `BROKEN` (404/410) and manually review `CHECK` (timeouts, access limits or server errors). Use `--strict` only intentionally. Behind an approved proxy, use `NODE_USE_ENV_PROXY=1`.
-- Quarterly and after each deploy: recheck privacy, hosting settings, disabled previews, TLS and the production smoke test.
+- Quarterly and after each deploy: recheck privacy, hosting settings, Access-protected previews (or disabled if unverified), TLS and the production smoke test.
 - Monthly and before risky changes: keep a secure Git bundle outside the repository. Never commit or publish bundles.
 
   ```bash

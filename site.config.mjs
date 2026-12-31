@@ -70,12 +70,27 @@ export function validateOrigin(value, { production = false } = {}) {
 	return url.origin;
 }
 
+/** Hosted preview artifacts must be non-indexable and never built on main.
+ * @param {Record<string, string | undefined>} env
+ */
+export function isProtectedPreviewBuild(env) {
+	const flag = env.SITE_PREVIEW_BUILD;
+	if (flag === undefined || flag === '' || flag === 'false') return false;
+	if (flag !== 'true') throw new Error('SITE_PREVIEW_BUILD must be "true" or "false".');
+	if (env.SITE_INDEXABLE === 'true') throw new Error('A protected preview cannot be indexable.');
+	if (env.WORKERS_CI_BRANCH === 'main' || (env.WORKERS_CI === '1' && !env.WORKERS_CI_BRANCH)) {
+		throw new Error('A protected preview must not build on main or an unknown Workers Builds branch.');
+	}
+	return true;
+}
+
 /**
  * Resolves the build configuration from environment variables.
  * @param {Record<string, string | undefined>} env
  * @returns {{ site: string, indexable: boolean }}
  */
 export function resolveSiteConfig(env) {
+	isProtectedPreviewBuild(env);
 	const indexable = env.SITE_INDEXABLE === 'true';
 	const raw = env.SITE_ORIGIN?.trim();
 	if (indexable) {

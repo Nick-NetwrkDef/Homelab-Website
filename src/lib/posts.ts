@@ -10,12 +10,12 @@ import { compareNewestFirst, isPublished } from './publication';
 export type Post = CollectionEntry<'blog'>;
 
 /**
- * Local draft preview: true only in the dev server started with
- * `npm run dev:drafts` (astro dev --mode drafts). `import.meta.env.DEV` is
- * false in every `astro build`, so production output can never include
- * drafts, whatever the mode.
+ * Draft routes are available in the local draft dev server or in the
+ * explicitly isolated, non-indexable hosted preview build. Ordinary and
+ * release builds never set __PROTECTED_PREVIEW__.
  */
-export const isDraftPreview = import.meta.env.DEV && import.meta.env.MODE === 'drafts';
+export const isDraftPreview =
+	(import.meta.env.DEV && import.meta.env.MODE === 'drafts') || __PROTECTED_PREVIEW__;
 
 /** Published articles, newest first. */
 export async function getPublishedPosts(): Promise<Post[]> {
@@ -26,7 +26,7 @@ export async function getPublishedPosts(): Promise<Post[]> {
 
 /**
  * Articles that get a route: published articles, plus drafts and future-dated
- * articles in local draft preview only.
+ * articles in draft preview only.
  */
 export async function getRoutablePosts(): Promise<Post[]> {
 	if (!isDraftPreview) return getPublishedPosts();

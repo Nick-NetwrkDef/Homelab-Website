@@ -23,7 +23,7 @@ Markdown + YAML + Astro components
 | Metadata | Canonical URLs, social previews, RSS, conditional sitemap |
 | Hosting | `wrangler.jsonc` serves `dist/` with real 404s and trailing-slash redirects |
 
-Strict schemas reject unknown fields, invalid dates/tags, duplicate slugs and project references to nonexistent projects. Public article routes, archive, home, series, projects and feed use one publication query, `getPublishedPosts()`. Drafts and future-dated posts are excluded from every production build.
+Strict schemas reject unknown fields, invalid dates/tags, duplicate slugs and project references to nonexistent projects. Public article routes, archive, home, series, projects and feed use one publication query, `getPublishedPosts()`. Drafts and future-dated posts are excluded from every production build. Only the explicit non-indexable hosted preview build writes draft routes into the isolated `dist-preview/` directory; the production Worker configuration continues to serve `dist/`.
 
 ## Design
 

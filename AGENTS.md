@@ -11,7 +11,7 @@ Read the [architecture](docs/implementation-guide.md) and the guide relevant to 
 ## Implementation
 
 - Keep Astro static: no SSR, database, CMS, accounts or third-party scripts. Use TypeScript, Markdown and plain CSS.
-- Use `getPublishedPosts()` for every public article surface, never the unfiltered blog collection. Keep MDX disabled and preserve published URLs; use `public/_redirects` for moves.
+- Use `getPublishedPosts()` for every public article surface, never the unfiltered blog collection. Hosted draft routes are allowed only in the isolated, verified `dist-preview/` output behind preview-only Cloudflare Access; never use that directory in a production deployment. Keep MDX disabled and preserve published URLs; use `public/_redirects` for moves.
 - Maintain the restrictive CSP in `public/_headers`. No inline scripts/styles, event handlers or new third-party resources. Never weaken the policy to pass a build.
 - Use the pinned Node/npm and `npm ci`; commit lockfile changes with dependency changes. Follow [maintenance](docs/maintenance.md) for dependency and secret-scan policy.
 - Bind dev/preview servers to loopback and stop them after use. Do not open ports or loosen network restrictions. Default builds are nonproduction; do not bypass release checks or make previews indexable.

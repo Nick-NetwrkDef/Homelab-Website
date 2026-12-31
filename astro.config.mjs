@@ -3,13 +3,14 @@
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
-import { resolveSiteConfig } from './site.config.mjs';
+import { isProtectedPreviewBuild, resolveSiteConfig } from './site.config.mjs';
 
 // Origin and indexability come only from SITE_ORIGIN / SITE_INDEXABLE (see
 // site.config.mjs). Without them the build is nonproduction:
 // https://example.invalid, noindex everywhere, robots.txt disallows all, and
 // no sitemap. An invalid combination throws here and fails the build.
 const { site, indexable } = resolveSiteConfig(process.env);
+const protectedPreview = isProtectedPreviewBuild(process.env);
 
 /**
  * Makes every code block and table keyboard-focusable, so keyboard users can
@@ -31,6 +32,8 @@ const focusableCodeBlocks = {
 // https://astro.build/config
 export default defineConfig({
 	site,
+	// Never put draft artifacts in the production asset directory.
+	outDir: protectedPreview ? './dist-preview' : './dist',
 	// Directory-style output (/about/index.html) with slash-terminated URLs
 	// everywhere: links, canonical URLs, sitemap and feed.
 	trailingSlash: 'always',
@@ -55,6 +58,6 @@ export default defineConfig({
 	},
 	vite: {
 		// Build-time constant read by BaseHead.astro and robots.txt.ts.
-		define: { __SITE_INDEXABLE__: JSON.stringify(indexable) },
+		define: { __SITE_INDEXABLE__: JSON.stringify(indexable), __PROTECTED_PREVIEW__: JSON.stringify(protectedPreview) },
 	},
 });
