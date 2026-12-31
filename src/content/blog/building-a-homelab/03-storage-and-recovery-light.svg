@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="785" viewBox="0 0 640 785" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+  <title id="diagram-title">Local storage and off-site recovery</title>
+  <desc id="diagram-desc">Each Proxmox node stores active guest disks locally. The QNAP NAS provides an NFS ISO/template library. Selected guests back up through PBS to a Wasabi S3 datastore; the PBS cache is not a backup. The administrator exports encrypted PBS configuration and checksum via a separate NAS share and HBS to a separate Wasabi destination.</desc>
+  <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b5cad"/></marker></defs>
+  <rect x="0.75" y="0.75" width="638.5" height="783.5" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="24" y="39" text-anchor="start" font-size="25" font-weight="650" fill="#1f2328">Storage and recovery paths</text>
+  <text x="24" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">Live disks, guest snapshots and configuration copies</text>
+  <rect x="24" y="86" width="282" height="101" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="165.0" y="119.09" text-anchor="middle" font-size="23" font-weight="650" fill="#1f2328">Proxmox VE cluster</text>
+  <text x="165.0" y="144.09" text-anchor="middle" font-size="18" font-weight="400" fill="#59636e">Local SSDs</text>
+  <text x="165.0" y="166.09" text-anchor="middle" font-size="18" font-weight="400" fill="#59636e">Selected VMs and LXCs</text>
+  <rect x="374" y="86" width="242" height="101" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="495.0" y="119.75999999999999" text-anchor="middle" font-size="22" font-weight="650" fill="#1f2328">QNAP NAS</text>
+  <text x="495.0" y="143.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">NFS media library</text>
+  <text x="495.0" y="164.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">ISOs and templates</text>
+  <path d="M306 136 H374" fill="none" stroke="#8793a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="340" y="123" text-anchor="middle" font-size="16" font-weight="650" fill="#59636e">NFS</text>
+  <path d="M165 187 V238" fill="none" stroke="#0b5cad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <text x="178" y="216" text-anchor="start" font-size="17" font-weight="600" fill="#0b5cad">Guest backups</text>
+  <rect x="24" y="238" width="282" height="157" rx="9" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.7"/>
+  <text x="165" y="268" text-anchor="middle" font-size="21" font-weight="650" fill="#0b5cad">Proxmox Backup Server</text>
+  <text x="165" y="290" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">VM on desktop host</text>
+  <rect x="42" y="310" width="246" height="65" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="165" y="337" text-anchor="middle" font-size="20" font-weight="650" fill="#1f2328">Local cache disk</text>
+  <text x="165" y="358" text-anchor="middle" font-size="16" font-weight="400" fill="#59636e">Not an independent backup</text>
+  <path d="M306 279 H374" fill="none" stroke="#8793a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-line)"/>
+  <text x="340" y="267" text-anchor="middle" font-size="16" font-weight="600" fill="#59636e">Export</text>
+  <rect x="374" y="238" width="242" height="99" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="495.0" y="270.1" text-anchor="middle" font-size="20" font-weight="650" fill="#1f2328">Admin workstation</text>
+  <text x="495.0" y="294.1" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Encrypted PBS config</text>
+  <text x="495.0" y="315.1" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">and checksum</text>
+  <path d="M495 337 V408" fill="none" stroke="#8793a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-line)"/>
+  <text x="508" y="377" text-anchor="start" font-size="16" font-weight="500" fill="#59636e">Copy</text>
+  <rect x="374" y="408" width="242" height="102" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="495.0" y="441.93" text-anchor="middle" font-size="21" font-weight="650" fill="#1f2328">QNAP NAS</text>
+  <text x="495.0" y="465.93" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Configuration share</text>
+  <text x="495.0" y="486.93" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Separate from library</text>
+  <path d="M165 395 V574" fill="none" stroke="#0b5cad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <text x="178" y="462" text-anchor="start" font-size="17" font-weight="600" fill="#0b5cad">Backup data</text>
+  <path d="M495 510 V574" fill="none" stroke="#0b5cad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <text x="508" y="544" text-anchor="start" font-size="16" font-weight="600" fill="#0b5cad">HBS</text>
+  <rect x="20" y="554" width="600" height="141" rx="9" fill="#ffffff" stroke="#0b5cad" stroke-width="1.8"/>
+  <path d="M165 554 V574" fill="none" stroke="#0b5cad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <path d="M495 554 V574" fill="none" stroke="#0b5cad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="34" y="574" width="262" height="101" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="165.0" y="607.76" text-anchor="middle" font-size="22" font-weight="650" fill="#0b5cad">Wasabi S3</text>
+  <text x="165.0" y="631.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Guest snapshot</text>
+  <text x="165.0" y="652.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">datastore</text>
+  <rect x="344" y="574" width="262" height="101" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="475.0" y="607.76" text-anchor="middle" font-size="22" font-weight="650" fill="#0b5cad">Wasabi S3</text>
+  <text x="475.0" y="631.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Separate configuration</text>
+  <text x="475.0" y="652.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">backup destination</text>
+  <text x="24" y="724" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">The two NAS boxes are separate shares on one appliance.</text>
+  <text x="24" y="747" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">If the desktop is lost, recover PBS before restoring guests.</text>
+  <text x="24" y="770" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">Cluster quorum does not provide automatic guest failover.</text>
+</svg>

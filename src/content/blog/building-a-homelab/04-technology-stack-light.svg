@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="637" viewBox="0 0 640 637" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+  <title id="diagram-title">Technology stack</title>
+  <desc id="diagram-desc">Technology groups include UniFi and Tailscale for network/access; Proxmox VE and PBS for virtualization and recovery; OpenTofu, cloud-init, Ansible and GitHub Actions for provisioning and automation; K3s and Cilium planned; AWS, Wasabi and Cloudflare external.</desc>
+  <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b5cad"/></marker></defs>
+  <rect x="0.75" y="0.75" width="638.5" height="635.5" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="24" y="39" text-anchor="start" font-size="25" font-weight="650" fill="#1f2328">Technology stack</text>
+  <text x="24" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">Organized by role, not deployment order</text>
+  <rect x="24" y="84" width="592" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="40" y="110" text-anchor="start" font-size="18" font-weight="600" fill="#59636e">Network and access</text>
+  <text x="600" y="110" text-anchor="end" font-size="16" font-weight="600" fill="#0b5cad">Current</text>
+  <rect x="40" y="123" width="271.0" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="175.5" y="148" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">UniFi</text>
+  <rect x="321.0" y="123" width="271.0" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="456.5" y="148" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Tailscale</text>
+  <rect x="24" y="184" width="592" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="40" y="210" text-anchor="start" font-size="18" font-weight="600" fill="#59636e">Compute and recovery</text>
+  <text x="600" y="210" text-anchor="end" font-size="16" font-weight="600" fill="#0b5cad">Current</text>
+  <rect x="40" y="223" width="271.0" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="175.5" y="248" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Proxmox VE</text>
+  <rect x="321.0" y="223" width="271.0" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="456.5" y="248" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">PBS</text>
+  <rect x="24" y="284" width="592" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="40" y="310" text-anchor="start" font-size="18" font-weight="600" fill="#59636e">Provisioning and automation</text>
+  <text x="600" y="310" text-anchor="end" font-size="16" font-weight="600" fill="#0b5cad">Phase 4</text>
+  <rect x="40" y="323" width="130.5" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="105.25" y="348" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">OpenTofu</text>
+  <rect x="180.5" y="323" width="130.5" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="245.75" y="348" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Cloud-init</text>
+  <rect x="321.0" y="323" width="130.5" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="386.25" y="348" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Ansible</text>
+  <rect x="461.5" y="323" width="130.5" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="526.75" y="348" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">GitHub Actions</text>
+  <rect x="24" y="384" width="592" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="40" y="410" text-anchor="start" font-size="18" font-weight="600" fill="#59636e">Workload platform</text>
+  <text x="600" y="410" text-anchor="end" font-size="16" font-weight="600" fill="#59636e">Planned</text>
+  <rect x="40" y="423" width="271.0" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="175.5" y="448" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">K3s</text>
+  <rect x="321.0" y="423" width="271.0" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="456.5" y="448" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Cilium</text>
+  <rect x="24" y="484" width="592" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="40" y="510" text-anchor="start" font-size="18" font-weight="600" fill="#59636e">External services</text>
+  <rect x="40" y="523" width="177.33333333333334" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="128.66666666666669" y="548" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">AWS</text>
+  <rect x="227.33333333333334" y="523" width="177.33333333333334" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="316.0" y="548" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Wasabi</text>
+  <rect x="414.6666666666667" y="523" width="177.33333333333334" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  <text x="503.33333333333337" y="548" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Cloudflare</text>
+  <text x="24" y="606" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">Cloud-init and Ansible configure guests; K3s manages containers.</text>
+</svg>

@@ -384,6 +384,33 @@ pre {
 	text-align: center;
 }
 
+/* Article diagrams: select the asset matching the active site theme. */
+.prose .article-diagram .diagram-dark {
+	display: none;
+}
+
+.prose .article-diagram > div > p {
+	margin: 0;
+}
+
+:root[data-theme='dark'] .prose .article-diagram .diagram-light {
+	display: none;
+}
+
+:root[data-theme='dark'] .prose .article-diagram .diagram-dark {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) .prose .article-diagram .diagram-light {
+		display: none;
+	}
+
+	:root:not([data-theme='light']) .prose .article-diagram .diagram-dark {
+		display: block;
+	}
+}
+
 /* Wide tables scroll inside the article instead of widening the page. */
 .prose table {
 	display: block;
