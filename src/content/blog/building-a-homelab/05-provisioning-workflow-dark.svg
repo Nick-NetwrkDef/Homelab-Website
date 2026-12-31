@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="878" viewBox="0 0 640 878" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="788" viewBox="0 64 640 788" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
   <title id="diagram-title">Planned infrastructure provisioning workflow</title>
-  <desc id="diagram-desc">Reviewed GitHub changes trigger a trusted runner to plan with OpenTofu and access S3 state, locks and AWS KMS encryption; an operator approves the exact plan, then a scoped apply creates or changes a VM via the Proxmox API. Cloud-init initializes the guest, Ansible configures it and health checks verify it.</desc>
+  <desc id="diagram-desc">Reviewed GitHub changes trigger a trusted runner to plan with OpenTofu and access S3 state, locks and AWS KMS encryption; an operator approves the exact plan, then a scoped apply creates or changes a VM via the Proxmox API. Cloud-init initializes the guest, Ansible configures it and health checks verify it. Phase 4 target · not yet fully deployed. A rejected or stale plan stops before apply.</desc>
   <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6cb6ff"/></marker></defs>
-  <rect x="0.75" y="0.75" width="638.5" height="876.5" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5"/>
-  <text x="24" y="39" text-anchor="start" font-size="25" font-weight="650" fill="#e6edf3">Provisioning workflow</text>
-  <text x="24" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#9198a1">Phase 4 target · not yet fully deployed</text>
+  <rect x="0.75" y="64.75" width="638.5" height="786.5" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5"/>
   <rect x="24" y="88" width="388" height="79" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.6"/>
   <text x="218.0" y="121.59" text-anchor="middle" font-size="23" font-weight="650" fill="#e6edf3">GitHub</text>
   <text x="218.0" y="145.59" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">PR → checks → review and merge</text>
@@ -45,5 +43,4 @@
   <rect x="24" y="761" width="388" height="67" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.6"/>
   <text x="218.0" y="788.26" text-anchor="middle" font-size="22" font-weight="650" fill="#e6edf3">Health verification</text>
   <text x="218.0" y="812.26" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">Confirm the guest is ready</text>
-  <text x="24" y="856" text-anchor="start" font-size="17" font-weight="400" fill="#9198a1">A rejected or stale plan stops before apply.</text>
 </svg>

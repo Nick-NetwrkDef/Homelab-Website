@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="590" viewBox="0 0 640 590" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="479" viewBox="0 57 640 479" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
   <title id="diagram-title">Hybrid infrastructure</title>
-  <desc id="diagram-desc">The admin workstation and planned automation runner use AWS S3 and KMS for provisioning state. PBS and NAS store backups to separate Wasabi destinations. The website source in GitHub builds and deploys to Cloudflare static assets independently from the homelab.</desc>
+  <desc id="diagram-desc">The admin workstation and planned automation runner use AWS S3 and KMS for provisioning state. PBS and NAS store backups to separate Wasabi destinations. The website source in GitHub builds and deploys to Cloudflare static assets independently from the homelab. External services solve distinct problems. The website does not require a connection to the private lab. AWS provisioning is currently in progress.</desc>
   <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b5cad"/></marker></defs>
-  <rect x="0.75" y="0.75" width="638.5" height="588.5" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-  <text x="24" y="39" text-anchor="start" font-size="25" font-weight="650" fill="#1f2328">Hybrid infrastructure</text>
-  <text x="24" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">External services solve distinct problems</text>
+  <rect x="0.75" y="57.75" width="638.5" height="477.5" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
   <text x="24" y="95" text-anchor="start" font-size="16" font-weight="650" fill="#59636e">LOCAL</text>
   <text x="616" y="95" text-anchor="end" font-size="16" font-weight="650" fill="#59636e">EXTERNAL</text>
   <rect x="24" y="110" width="260" height="103" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
@@ -36,6 +34,4 @@
   <text x="486.0" y="444.76" text-anchor="middle" font-size="22" font-weight="650" fill="#0b5cad">Cloudflare</text>
   <text x="486.0" y="468.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Workers static assets</text>
   <text x="486.0" y="489.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">nickmast.dev</text>
-  <text x="24" y="548" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">The website does not require a connection to the private lab.</text>
-  <text x="24" y="571" text-anchor="start" font-size="17" font-weight="400" fill="#59636e">AWS provisioning is currently in progress.</text>
 </svg>
