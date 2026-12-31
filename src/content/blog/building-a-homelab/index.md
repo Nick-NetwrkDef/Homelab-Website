@@ -24,6 +24,20 @@ My professors always told me the best way to learn is by doing. Therefore, I rec
 2. **Cybersecurity engineering:** Network segmentation, identity management, detection engineering, monitoring, and infrastructure hardening.
 3. **AI engineering:** Agent infrastructure, model deployment, secure AI workloads, and AI observability.
 
+<figure class="article-diagram">
+<div class="diagram-light">
+
+![Three overlapping engineering disciplines: infrastructure, cybersecurity and AI, with secure AI infrastructure at their intersection.](./01-engineering-disciplines-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Three overlapping engineering disciplines: infrastructure, cybersecurity and AI, with secure AI infrastructure at their intersection.](./01-engineering-disciplines-dark.svg)
+
+</div>
+<figcaption>The intersection of infrastructure, cybersecurity, and AI engineering.</figcaption>
+</figure>
+
 One important thing to note is how interconnected these three disciplines are. For example, if I want to deploy an AI agent in my homelab, I need infrastructure to run it, a way to automate its deployment, security controls to limit what it can access, and a way to monitor what it is doing. A single project like this gives me the opportunity to work across all three disciplines.
 
 I plan to use my homelab to expand and improve my knowledge in these areas. While I enjoy self-hosting applications, I want to create an environment that goes beyond that. I want to learn how to automate infrastructure, deploy and secure AI agents, recover from infrastructure failures, and understand what is happening across my systems.
