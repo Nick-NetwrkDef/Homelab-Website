@@ -40,11 +40,11 @@
     "axe-core": "4.14.1",
     "playwright": "1.66.1",
     "typescript": "~6.0.3",
-    "wrangler": "4.173.1"
+    "wrangler": "4.177.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261208.1": true
+    "workerd@1.20261217.1": true
   },
   "overrides": {
     "astro": {

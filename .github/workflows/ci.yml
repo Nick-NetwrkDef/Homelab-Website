@@ -40,7 +40,8 @@ jobs:
           cache: npm
 
       - name: Install dependencies from the lockfile
-        run: npm ci
+        # Fail if a new dependency lifecycle script has not been reviewed.
+        run: npm ci --strict-allow-scripts
 
       - name: Verify registry signatures of installed packages
         run: npm audit signatures
