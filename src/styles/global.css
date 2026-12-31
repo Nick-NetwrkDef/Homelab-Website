@@ -377,6 +377,12 @@ pre {
 	margin: 0 auto;
 }
 
+/* Keep tall equipment photographs from dominating the article viewport. */
+.prose .article-photo--portrait img {
+	width: auto;
+	max-height: 36rem;
+}
+
 .prose figcaption {
 	margin-top: 0.5rem;
 	font-size: 0.9rem;

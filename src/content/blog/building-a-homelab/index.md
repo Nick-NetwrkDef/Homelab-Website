@@ -7,7 +7,12 @@ project: homelab
 # pubDate: "YYYY-MM-DD"  # Set the actual publication date when approved.
 ---
 
-<!-- TODO: Hero photo of the complete physical homelab setup. Suggested file: homelab-photo.webp. Add after reviewing the image for public release. -->
+<figure class="article-photo--portrait">
+
+![Homelab rack containing UniFi networking equipment, a Raspberry Pi, two Lenovo ThinkCentre mini PCs, and a QNAP NAS.](./homelab-rack.webp)
+
+<figcaption>My homelab rack with networking, compute, and storage hardware.</figcaption>
+</figure>
 
 ## 1. Introduction
 
@@ -18,20 +23,6 @@ My professors always told me the best way to learn is by doing. Therefore, I rec
 1. **Infrastructure engineering:** Virtualization, networking, infrastructure as code (IaC), Kubernetes, cloud, and automation.
 2. **Cybersecurity engineering:** Network segmentation, identity management, detection engineering, monitoring, and infrastructure hardening.
 3. **AI engineering:** Agent infrastructure, model deployment, secure AI workloads, and AI observability.
-
-<figure class="article-diagram">
-<div class="diagram-light">
-
-![Three overlapping engineering disciplines: infrastructure, cybersecurity and AI, with secure AI infrastructure at their intersection.](./01-engineering-disciplines-light.svg)
-
-</div>
-<div class="diagram-dark">
-
-![Three overlapping engineering disciplines: infrastructure, cybersecurity and AI, with secure AI infrastructure at their intersection.](./01-engineering-disciplines-dark.svg)
-
-</div>
-<figcaption>The intersection of infrastructure, cybersecurity, and AI engineering.</figcaption>
-</figure>
 
 One important thing to note is how interconnected these three disciplines are. For example, if I want to deploy an AI agent in my homelab, I need infrastructure to run it, a way to automate its deployment, security controls to limit what it can access, and a way to monitor what it is doing. A single project like this gives me the opportunity to work across all three disciplines.
 
@@ -61,15 +52,30 @@ I have a UniFi Cloud Gateway Ultra as my router and use UniFi OS and UniFi Netwo
 
 I use VLANs to separate different parts of my homelab, including infrastructure management, storage, services, cluster communications, and future security lab environments. This allows me to control which systems can communicate with one another rather than having everything on a single network.
 
-<!-- TODO: Photo of the UniFi gateway and switch. Suggested file: unifi-networking.webp. Add after reviewing the image for public release. -->
+<figure>
+
+![Rack-mounted UniFi Cloud Gateway Ultra, Switch Ultra, Ethernet patch panel, and Raspberry Pi.](./unifi-networking.webp)
+
+<figcaption>My UniFi networking equipment, patch panel, and Raspberry Pi.</figcaption>
+</figure>
 
 For my three Proxmox hosts, I have a custom-built desktop PC and two Lenovo ThinkCentre M75qs. I decided to build a three-node cluster rather than run everything on a single host because I wanted to learn more about distributed infrastructure, clustering, quorum, and managing workloads across multiple physical machines.
 
-<!-- TODO: Gallery of the custom-built PC and ThinkCentres. Suggested files: proxmox-desktop.webp and thinkcentre-nodes.webp. Add after reviewing the image for public release. -->
+<figure>
+
+![Two Lenovo ThinkCentre M75q mini PCs mounted on separate rack shelves.](./thinkcentre-nodes.webp)
+
+<figcaption>The two ThinkCentres that make up part of my three-node Proxmox cluster.</figcaption>
+</figure>
 
 For my NAS, I use a QNAP TS-264 two-bay NAS with two 1 TB HDDs configured in RAID 1. I also have a Raspberry Pi 4B that is currently running n8n, although I plan to migrate that workload once I get K3s up and running.
 
-<!-- TODO: Gallery of the QNAP NAS and Raspberry Pi. Suggested files: qnap-nas.webp and raspberry-pi.webp. Add after reviewing the image for public release. -->
+<figure>
+
+![QNAP two-bay NAS installed on the bottom shelf of the homelab rack.](./qnap-nas.webp)
+
+<figcaption>My QNAP TS-264 NAS.</figcaption>
+</figure>
 
 One design decision I made was to keep my virtual machine and container disks on the local SSDs of each Proxmox host rather than use the NAS for active guest storage. The NAS is primarily used for shared files, ISO images, container templates, and configuration backups.
 
