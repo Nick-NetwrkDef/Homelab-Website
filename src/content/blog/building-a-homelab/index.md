@@ -1,10 +1,10 @@
 ---
 title: "Building a Homelab for Infrastructure, Cybersecurity, and AI Engineering"
 description: "An introduction to my homelab, its architecture, technology choices, and roadmap for infrastructure, cybersecurity, and AI engineering."
-draft: true
+draft: false
 tags: [homelab, infrastructure, cybersecurity, ai]
 project: homelab
-# pubDate: "YYYY-MM-DD"  # Set the actual publication date when approved.
+pubDate: "2026-12-31"
 ---
 
 <figure class="article-photo--portrait">
@@ -108,8 +108,6 @@ I also run Proxmox Backup Server to back up my virtual machines and containers. 
 </div>
 <figcaption>Local storage, backup, and recovery architecture.</figcaption>
 </figure>
-
-<!-- TODO: Sanitized screenshot of the Proxmox three-node cluster. Suggested file: proxmox-cluster.webp. Add after reviewing the image for public release. -->
 
 I will go into more detail on these architectural decisions in future articles.
 
