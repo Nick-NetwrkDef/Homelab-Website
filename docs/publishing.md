@@ -1,5 +1,7 @@
 # Publishing
 
+For routine article releases, follow the [step-by-step article workflow](article-workflow.md) from branch creation through private preview, PR review and production verification.
+
 Treat every tracked file, branch and commit as public. Original articles and accompanying original media are all rights reserved; see the [content license](../CONTENT-LICENSE.txt). Drafts and noindex are publication controls, not privacy controls. Keep confidential notes and raw evidence outside Git.
 
 ## Write and preview an article
