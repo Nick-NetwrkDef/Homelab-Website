@@ -37,6 +37,7 @@ An article appears in the built site, archive, feed and sitemap only if `draft: 
 - Use fenced code blocks with language labels and relative images with descriptive alt text, e.g. `![Network overview](./diagram.png)`.
 - For captions, use a Markdown image inside a `<figure>` with blank lines around the image and a `<figcaption>`.
 - Render diagrams to reviewed PNG/SVG; Mermaid blocks are not rendered automatically. Never use untrusted SVG.
+- For theme-specific diagrams, place the light and dark relative Markdown images in `<div class="diagram-light">` and `<div class="diagram-dark">` inside one `<figure class="article-diagram">`, using identical descriptive alt text and a single caption. The global stylesheet shows only the active theme, including when JavaScript is disabled.
 - Avoid headings that generate the reserved IDs `main-content`, `series-nav-heading` or `footnote-label`.
 
 Published URLs should remain stable. If an article must move, add all three exact paths to `public/_redirects`:

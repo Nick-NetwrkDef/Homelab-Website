@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="479" viewBox="0 57 640 479" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+  <title id="diagram-title">Hybrid infrastructure</title>
+  <desc id="diagram-desc">The admin workstation and planned automation runner use AWS S3 and KMS for provisioning state. PBS and NAS store backups to separate Wasabi destinations. The website source in GitHub builds and deploys to Cloudflare static assets independently from the homelab. External services solve distinct problems. The website does not require a connection to the private lab. AWS provisioning is currently in progress.</desc>
+  <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b5cad"/></marker></defs>
+  <rect x="0.75" y="57.75" width="638.5" height="477.5" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="24" y="95" text-anchor="start" font-size="16" font-weight="650" fill="#59636e">LOCAL</text>
+  <text x="616" y="95" text-anchor="end" font-size="16" font-weight="650" fill="#59636e">EXTERNAL</text>
+  <rect x="24" y="110" width="260" height="103" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="154.0" y="144.76" text-anchor="middle" font-size="22" font-weight="650" fill="#1f2328">Provisioning</text>
+  <text x="154.0" y="168.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Admin workstation</text>
+  <text x="154.0" y="189.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Future automation runner</text>
+  <path d="M284 161 H356" fill="none" stroke="#0b5cad" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="356" y="110" width="260" height="103" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="486.0" y="145.09" text-anchor="middle" font-size="23" font-weight="650" fill="#0b5cad">AWS</text>
+  <text x="486.0" y="169.09" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">S3: state and locking</text>
+  <text x="486.0" y="190.09" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">KMS: encryption</text>
+  <rect x="24" y="237" width="260" height="103" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="154.0" y="271.43" text-anchor="middle" font-size="21" font-weight="650" fill="#1f2328">Backup infrastructure</text>
+  <text x="154.0" y="295.43" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">PBS guest snapshots</text>
+  <text x="154.0" y="316.43" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">NAS configuration copies</text>
+  <path d="M284 288 H356" fill="none" stroke="#0b5cad" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="356" y="237" width="260" height="103" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="486.0" y="272.09" text-anchor="middle" font-size="23" font-weight="650" fill="#0b5cad">Wasabi</text>
+  <text x="486.0" y="296.09" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Guest datastore</text>
+  <text x="486.0" y="317.09" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Separate config backup</text>
+  <path d="M24 365 H616" fill="none" stroke="#d0d7de" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="394" text-anchor="start" font-size="16" font-weight="650" fill="#59636e">PUBLIC WEBSITE · INDEPENDENT OF THE LAB</text>
+  <rect x="24" y="411" width="260" height="101" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="154.0" y="444.76" text-anchor="middle" font-size="22" font-weight="650" fill="#1f2328">GitHub</text>
+  <text x="154.0" y="468.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Website repository</text>
+  <text x="154.0" y="489.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Reviewed source changes</text>
+  <path d="M284 462 H356" fill="none" stroke="#0b5cad" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="356" y="411" width="260" height="101" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="486.0" y="444.76" text-anchor="middle" font-size="22" font-weight="650" fill="#0b5cad">Cloudflare</text>
+  <text x="486.0" y="468.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Workers static assets</text>
+  <text x="486.0" y="489.76" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">nickmast.dev</text>
+</svg>
