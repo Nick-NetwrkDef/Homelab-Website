@@ -40,7 +40,7 @@
     "axe-core": "4.14.1",
     "playwright": "1.66.1",
     "typescript": "~6.0.3",
-    "wrangler": "4.173.1"
+    "wrangler": "4.177.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
