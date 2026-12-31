@@ -32,8 +32,10 @@ import { children, childText, parseXml } from './lib/xml.mjs';
 
 const args = process.argv.slice(2);
 const release = args.includes('--release');
+const preview = args.includes('--preview');
+if (release && preview) { console.error('Release and preview verification are mutually exclusive.'); process.exit(1); }
 const root = path.resolve(args.find((arg) => !arg.startsWith('--')) ?? path.join(import.meta.dirname, '..'));
-const dist = path.join(root, 'dist');
+const dist = path.join(root, preview ? 'dist-preview' : 'dist');
 
 const errors = [];
 const warnings = [];
@@ -46,7 +48,9 @@ try {
 	finish([`configuration: ${cause.message}`]);
 }
 const { site: origin, indexable } = config;
-const mode = indexable ? 'indexable' : 'nonproduction';
+const mode = preview ? 'protected preview, nonproduction' : indexable ? 'indexable' : 'nonproduction';
+if (preview && indexable) error('configuration', 'a protected preview cannot be indexable');
+if (release && process.env.SITE_PREVIEW_BUILD === 'true') error('configuration', 'a release cannot use preview mode');
 
 if (release) {
 	if (!indexable) error('configuration', 'a release build must be indexable (SITE_INDEXABLE=true)');
@@ -55,7 +59,7 @@ if (release) {
 
 // ---------------------------------------------------------------- inventory
 const files = await walk(dist).catch(() => []);
-if (files.length === 0) finish(['dist/ is missing or empty; run `npm run build` first']);
+if (files.length === 0) finish([preview ? 'dist-preview/ is missing or empty; run npm run build:preview first' : 'dist/ is missing or empty; run npm run build first']);
 const fileSet = new Set(files);
 
 const REQUIRED = [
@@ -102,7 +106,8 @@ for (const file of files) {
 // ------------------------------------------------------------------- pages
 const pages = new Map(); // page URL path -> { file, ids, noindex }
 const pendingFragments = [];
-const articles = new Map(); // slug -> publication date
+const articles = new Map(); // published slug -> publication date
+const draftRoutes = new Set();
 const today = new Date().toISOString().slice(0, 10);
 
 for (const file of files.filter((f) => f.endsWith('.html'))) {
@@ -151,7 +156,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
 		}
 		if (['iframe', 'frame', 'object', 'embed'].includes(tag.name)) error(where, `<${tag.name}> is not allowed`);
 		if (tag.name === 'img' && !tag.attrs.has('alt')) error(where, `<img src="${tag.attrs.get('src')}"> has no alt attribute`);
-		if (tag.attrs.has('data-draft-preview')) error(where, 'draft-preview notice in build output (unpublished article)');
+		if (tag.attrs.has('data-draft-preview') && (!preview || !/^blog\/[^/]+\/index\.html$/.test(file))) error(where, 'draft-preview notice in non-preview article output');
 		if (release && tag.attrs.has('data-placeholder')) error(where, 'placeholder content remains');
 		if (release && tag.attrs.has('data-preview-notice')) error(where, 'placeholder preview notice remains');
 	}
@@ -201,6 +206,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
 	const robots = meta('name', 'robots').map((t) => t.attrs.get('content'));
 	const markedNoindex = robots.some((r) => /noindex/.test(r ?? ''));
 	const is404 = file === '404.html';
+	const unpublishedPreview = preview && /^blog\/[^/]+\/index\.html$/.test(file) && tags.some((t) => t.attrs.has('data-draft-preview'));
 	const expectedRobots = !indexable ? 'noindex, nofollow' : is404 ? 'noindex' : undefined;
 	if (robots.length > 1) error(where, 'more than one robots meta tag');
 	if (robots[0] !== expectedRobots) {
@@ -208,8 +214,8 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
 	}
 	const canonical = links('canonical').map((t) => t.attrs.get('href'));
 	const ogUrl = meta('property', 'og:url').map((t) => t.attrs.get('content'));
-	if (is404) {
-		if (canonical.length || ogUrl.length) error(where, 'the 404 page must not have a canonical URL or og:url');
+	if (is404 || unpublishedPreview) {
+		if (canonical.length || ogUrl.length) error(where, '404 or unpublished preview must not have a canonical URL or og:url');
 	} else {
 		const expected = origin + urlPath;
 		if (canonical.length !== 1 || canonical[0] !== expected) error(where, `canonical URL must be ${expected}`);
@@ -228,7 +234,10 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
 	pages.set(urlPath, { file, ids, noindex: markedNoindex });
 
 	const article = /^blog\/([^/]+)\/index\.html$/.exec(file);
-	if (article) {
+	if (article && preview && tags.some((t) => t.attrs.has('data-draft-preview'))) {
+		draftRoutes.add(article[1]);
+		if (!markedNoindex) error(where, 'unpublished preview must be noindex');
+	} else if (article) {
 		const published = byName('time')[0]?.attrs.get('datetime');
 		articles.set(article[1], published);
 		if (!/^\d{4}-\d{2}-\d{2}$/.test(published ?? '')) error(where, 'article has no publication date');
@@ -258,6 +267,9 @@ const archiveTags = texts.has('blog/index.html') ? scanHtml(texts.get('blog/inde
 for (const tag of archiveTags) {
 	const slug = /^\/blog\/([^/]+)\/$/.exec(tag.name === 'a' ? (tag.attrs.get('href') ?? '') : '')?.[1];
 	if (slug) archive.add(slug);
+}
+for (const slug of draftRoutes) {
+	if (archive.has(slug)) error('blog/index.html', `unpublished preview ${slug} is listed in archive`);
 }
 for (const slug of articles.keys()) {
 	if (!archive.has(slug)) error(`blog/${slug}/index.html`, 'article page is not listed in /blog/ (unpublished content?)');
@@ -473,6 +485,8 @@ function checkHeaders(text) {
 		error(where, 'no "/*" rule');
 		return;
 	}
+	if (preview && all.get('x-robots-tag') !== 'noindex, nofollow') error(where, 'protected preview must send X-Robots-Tag: noindex, nofollow');
+	if (release && all.has('x-robots-tag')) error(where, 'release must not send a global X-Robots-Tag override');
 	const required = {
 		'x-content-type-options': 'nosniff',
 		'x-frame-options': 'DENY',

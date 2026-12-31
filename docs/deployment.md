@@ -55,15 +55,33 @@ After approval, follow [Cloudflare's Workers Builds documentation](https://devel
 | Build command | `npm ci && npm run build:release` |
 | Deploy command | `npx wrangler deploy` |
 | Production variables | `SITE_INDEXABLE=true`, `SITE_ORIGIN=https://<approved-domain>` |
-| Preview builds | Off |
-| `workers.dev` and preview URLs | Off |
+| Preview builds | Enable only after preview-only Access protection is verified |
+| `workers.dev` production URL | Off |
+| Preview URLs | Access-protected only |
 | Runtime variables and secrets | None |
 
 Keep the pinned toolchain and explicit `npm ci` even if Workers Builds installs dependencies automatically. Verify the hosted Node/npm versions and release success in build logs. Do not set competing version overrides. Confirm production variables are absent from preview settings.
 
 Use only one deployment method: Workers Builds or owner-operated manual deployment (clean reviewed checkout, passing checks, release build, then `npx wrangler deploy`).
 
-Workers Builds manages its own build token. Review its permissions after the first deploy; narrow them incrementally and test. Never commit tokens or create/share credential-bearing deploy hook URLs. Keep preview builds disabled; enabling them later requires a separate approved configuration, non-indexable builds and tested Cloudflare Access protection. Noindex alone is not private.
+Workers Builds manages its own build token. Review its permissions after the first deploy; narrow them incrementally and test. Never commit tokens or create/share credential-bearing deploy hook URLs. Keep preview builds disabled until the owner has verified Cloudflare Access on previews only. Noindex alone is not private.
+
+### Private Worker Previews
+
+Configure Cloudflare Access **before** enabling preview hosts or builds: create a Worker-level Access application with the **Previews only** scope, matching this Worker, and an allow policy for the approved owner identity. Do not use All traffic or an account-wide policy. Confirm an unauthenticated request to a preview (including unique deployment URL, article and asset paths) is denied or redirected to Access; confirm the production domain still serves unauthenticated visitors. Use an innocuous preview for this first verification. Never put confidential source in Git.
+
+In Workers Builds, use the following **preview** settings only; retain the production settings above:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm ci && npm run build:preview` |
+| Preview command | `npm run deploy:preview` |
+| Build variables | `SITE_INDEXABLE=false`, `ASTRO_TELEMETRY_DISABLED=1`, `SKIP_DEPENDENCY_INSTALL=true`; no `SITE_ORIGIN` |
+| Preview build token | Existing Worker-scoped token; no broader credentials |
+
+The preview build writes to `dist-preview/`, not `dist/`, and verifies noindex, restrictive robots, article routes and the published-only archive/feed. The preview command uses `wrangler preview --config wrangler.preview.jsonc`; it refuses main or a missing Workers Builds branch and never invokes `wrangler deploy`. Both configs must use the same Worker name, compatibility date, and asset handling. The production config serves `dist/` only. A production release rejects preview mode.
+
+After confirming protection, push a reviewed non-main branch and use the authenticated Preview URL from its PR or Workers Builds. Drafts are reachable at their article URLs but not listed in public indexes or feeds. Leave previews disabled if Access cannot be enforced; never enable public previews even temporarily. To disable previews, switch off builds and URLs in Cloudflare and revert the preview URL flag through a PR.
 
 ## 4. Configure the domain and HTTPS
 
@@ -79,7 +97,7 @@ Workers Builds manages its own build token. Review its permissions after the fir
 3. Choose apex or www as canonical; set `SITE_ORIGIN` to that exact hostname. Use an approved proxied placeholder record (e.g. `192.0.2.0`) and a permanent redirect rule on the alternate hostname, preserving the path and handling HTTP and HTTPS.
 4. Enable Always Use HTTPS, minimum TLS 1.2 and TLS 1.3 after reviewing scope across the zone.
 5. Confirm certificates, then consider HSTS: start at six months and increase to twelve after stability. Use either the zone setting or the global `/*` header rule, not both. Keep `includeSubDomains` and preload off unless explicitly reviewed; HSTS affects existing browser clients until expiry.
-6. Keep `workers.dev`/preview URLs disabled. Serve assets using Cloudflare's default static caching; do not enable unnecessary Workers Cache.
+6. Keep production `workers.dev` disabled; enable preview URLs only with verified Access protection. Serve assets using Cloudflare's default static caching; do not enable unnecessary Workers Cache.
 
 ## 5. Verify the live site
 
