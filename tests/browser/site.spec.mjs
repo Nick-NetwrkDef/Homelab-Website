@@ -56,6 +56,12 @@ const FIXTURE = article(
 		`|${'---|'.repeat(8)}`,
 		`| ${Array.from({ length: 8 }, (_, i) => `averylongunbreakablecellvalue${i}`).join(' | ')} |`,
 		'',
+		'## Compact table',
+		'',
+		'| Technology | Purpose |',
+		'| --- | --- |',
+		'| DNS | Name resolution |',
+		'',
 		'<figure>',
 		'',
 		'![A one-pixel test image](./pixel.png)',
@@ -317,8 +323,9 @@ describe('article rendering', () => {
 			assert.ok(colours, 'Prism token found');
 			assert.notEqual(colours[0], colours[1], 'tokens are coloured by the stylesheet');
 
-			const table = page.locator('main table');
-			assert.equal(await table.count(), 1);
+			const tables = page.locator('main table');
+			assert.equal(await tables.count(), 2);
+			const table = tables.first();
 			assert.equal(await table.getAttribute('tabindex'), '0', 'a scrolling table is keyboard-focusable');
 			const tableScroll = await table.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
 			assert.ok(tableScroll.scroll > tableScroll.client, 'the wide table scrolls inside its box');
@@ -338,6 +345,32 @@ describe('article rendering', () => {
 			await context.close();
 		}
 	});
+
+	for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+		it(`centers compact tables at ${name} width without clipping cells`, async () => {
+			const { context, page, problems } = await open(ARTICLE, { viewport });
+			try {
+				const compact = page.locator('main table').last();
+				const bounds = await compact.evaluate((el) => {
+					const prose = el.closest('.prose').getBoundingClientRect();
+					const first = el.querySelector('th:first-child').getBoundingClientRect();
+					const last = el.querySelector('th:last-child').getBoundingClientRect();
+					return {
+						left: first.left - prose.left,
+						right: prose.right - last.right,
+						scroll: el.scrollWidth,
+						client: el.clientWidth,
+					};
+				});
+				assert.ok(bounds.left > 0 && bounds.right > 0, 'table has space on both sides');
+				assert.ok(Math.abs(bounds.left - bounds.right) <= 2, `cells are centered: ${JSON.stringify(bounds)}`);
+				assert.equal(bounds.scroll, bounds.client, 'compact table does not need scrolling');
+				assert.deepEqual(problems, []);
+			} finally {
+				await context.close();
+			}
+		});
+	}
 });
 
 describe('theme-aware article diagrams', () => {
