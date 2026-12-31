@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="788" viewBox="0 64 640 788" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+  <title id="diagram-title">Planned infrastructure provisioning workflow</title>
+  <desc id="diagram-desc">Reviewed GitHub changes trigger a trusted runner to plan with OpenTofu and access S3 state, locks and AWS KMS encryption; an operator approves the exact plan, then a scoped apply creates or changes a VM via the Proxmox API. Cloud-init initializes the guest, Ansible configures it and health checks verify it. Phase 4 target · not yet fully deployed. A rejected or stale plan stops before apply.</desc>
+  <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b5cad"/></marker></defs>
+  <rect x="0.75" y="64.75" width="638.5" height="786.5" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="24" y="88" width="388" height="79" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="218.0" y="121.59" text-anchor="middle" font-size="23" font-weight="650" fill="#1f2328">GitHub</text>
+  <text x="218.0" y="145.59" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">PR → checks → review and merge</text>
+  <path d="M218 167 V189" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="189" width="388" height="72" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="218.0" y="219.09" text-anchor="middle" font-size="23" font-weight="650" fill="#0b5cad">OpenTofu plan</text>
+  <text x="218.0" y="243.09" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Trusted runner · scoped discovery</text>
+  <path d="M218 261 V285" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="285" width="388" height="71" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="218.0" y="314.26" text-anchor="middle" font-size="22" font-weight="650" fill="#1f2328">Operator approval</text>
+  <text x="218.0" y="338.26" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Approve the exact reviewed plan</text>
+  <path d="M218 356 V380" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="380" width="388" height="72" rx="8" fill="#e8f2fc" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="218.0" y="410.09" text-anchor="middle" font-size="23" font-weight="650" fill="#0b5cad">OpenTofu apply</text>
+  <text x="218.0" y="434.09" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Scoped deployment access</text>
+  <rect x="458" y="203" width="158" height="236" rx="8" fill="#f6f8fa" stroke="#0b5cad" stroke-width="1.6"/>
+  <text x="537" y="233" text-anchor="middle" font-size="21" font-weight="650" fill="#0b5cad">AWS</text>
+  <text x="537" y="257" text-anchor="middle" font-size="21" font-weight="650" fill="#0b5cad">backend</text>
+  <text x="537" y="296" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">S3 state</text>
+  <text x="537" y="319" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">and locks</text>
+  <path d="M474 339 H600" fill="none" stroke="#d0d7de" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="537" y="362" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">KMS state /</text>
+  <text x="537" y="385" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2328">plan encryption</text>
+  <path d="M412 225 H458 M412 416 H458" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218 452 V476" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="476" width="388" height="71" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="218.0" y="505.59" text-anchor="middle" font-size="23" font-weight="650" fill="#1f2328">Proxmox API</text>
+  <text x="218.0" y="529.5899999999999" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Create or change a VM</text>
+  <path d="M218 547 V571" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="571" width="388" height="71" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="218.0" y="600.59" text-anchor="middle" font-size="23" font-weight="650" fill="#1f2328">Cloud-init</text>
+  <text x="218.0" y="624.59" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Initial network, hostname, SSH</text>
+  <path d="M218 642 V666" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="666" width="388" height="71" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="218.0" y="695.59" text-anchor="middle" font-size="23" font-weight="650" fill="#1f2328">Ansible</text>
+  <text x="218.0" y="719.59" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">OS, security and service config</text>
+  <path d="M218 737 V761" fill="none" stroke="#0b5cad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="761" width="388" height="67" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.6"/>
+  <text x="218.0" y="788.26" text-anchor="middle" font-size="22" font-weight="650" fill="#1f2328">Health verification</text>
+  <text x="218.0" y="812.26" text-anchor="middle" font-size="17" font-weight="400" fill="#59636e">Confirm the guest is ready</text>
+</svg>

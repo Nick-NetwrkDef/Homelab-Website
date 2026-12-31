@@ -54,6 +54,7 @@ Install Chromium with `npx playwright install chromium`, or point `CHROMIUM_EXEC
 | Guide | Use it to |
 |---|---|
 | [Architecture](docs/implementation-guide.md) | Understand how the site works |
+| [Article workflow](docs/article-workflow.md) | Follow the step-by-step GitHub PR and private preview publishing checklist |
 | [Publishing](docs/publishing.md) | Write articles, preview drafts and publish safely |
 | [Deployment](docs/deployment.md) | Configure Cloudflare, DNS, HTTPS and rollback |
 | [Maintenance](docs/maintenance.md) | Update dependencies, scan for secrets and run checks |
