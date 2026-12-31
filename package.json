@@ -12,6 +12,9 @@
     "dev": "astro dev",
     "dev:drafts": "astro dev --mode drafts",
     "build": "node scripts/check-content.mjs && astro build",
+    "build:preview": "node scripts/build-preview.mjs",
+    "verify:preview": "node scripts/verify-build.mjs --preview",
+    "deploy:preview": "node scripts/deploy-preview.mjs",
     "build:release": "node scripts/release-check.mjs && npm run build && node scripts/verify-build.mjs --release",
     "verify:build": "node scripts/verify-build.mjs",
     "smoke": "node scripts/smoke-test.mjs",
@@ -42,5 +45,22 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "workerd@1.20261208.1": true
+  },
+  "overrides": {
+    "astro": {
+      "svgo": {
+        "css-select": {
+          ".": "7.0.0",
+          "domutils": "4.1.2",
+          "css-what": "8.1.0"
+        },
+        "css-what": "8.1.0"
+      }
+    },
+    "wrangler": {
+      "miniflare": {
+        "ws": "8.23.4"
+      }
+    }
   }
 }

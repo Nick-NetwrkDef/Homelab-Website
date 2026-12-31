@@ -1,0 +1,15 @@
+// Preview only. Never use wrangler deploy with this file.
+// Production uses wrangler.jsonc and ./dist.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "homelab-website",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "assets": {
+    "directory": "./dist-preview",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

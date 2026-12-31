@@ -8,10 +8,11 @@
   "name": "homelab-website",
   // Pinned on purpose; change it only in a reviewed commit.
   "compatibility_date": "2026-12-12",
-  // No *.workers.dev address and no per-version preview URLs: the site is
-  // served only from the approved custom domain.
+  // Production is served only from the approved custom domain; preview URLs
+  // require a verified preview-only Cloudflare Access policy before enabling.
   "workers_dev": false,
-  "preview_urls": false,
+  "preview_urls": true,
+  "previews": {},
   "routes": [{ "pattern": "nickmast.dev", "custom_domain": true }],
   "assets": {
     // The output of `npm run build:release`.

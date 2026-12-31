@@ -38,6 +38,7 @@ else if (runningNpm && runningNpm !== pinnedNpm) {
 }
 
 // 1. Build mode and origin.
+if (process.env.SITE_PREVIEW_BUILD === 'true') problems.push('Release builds cannot use SITE_PREVIEW_BUILD.');
 let config;
 try {
 	config = resolveSiteConfig(process.env);

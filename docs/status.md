@@ -8,7 +8,7 @@ The site, content pipeline, CI, security headers and local deployment rehearsal 
 - [ ] Choose the canonical domain, approve hosting costs and account access, and verify the release build.
 - [ ] Protect the production branch and enable available GitHub security features.
 - [ ] Connect the intended repository to Cloudflare only after approval and an enforced deployment gate.
-- [ ] Verify DNS, HTTPS, disabled previews, build credential scope, headers and production smoke tests.
+- [ ] Verify DNS, HTTPS, preview-only Access protection (or disabled previews), build credential scope, headers and production smoke tests.
 - [ ] Enable HSTS only after HTTPS is verified.
 
 Follow [deployment](deployment.md), [publishing](publishing.md) and [maintenance](maintenance.md). Keep account-specific evidence, logs and deployment records private. A successful local rehearsal is not proof of production behavior.
