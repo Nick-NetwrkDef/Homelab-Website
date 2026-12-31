@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="721" viewBox="0 61 640 721" role="img" aria-labelledby="diagram-title diagram-desc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, sans-serif">
+  <title id="diagram-title">Future-state homelab platform</title>
+  <desc id="diagram-desc">The existing UniFi segmented network and three-node Proxmox cluster with local SSDs remain the physical foundation. Infrastructure provisioning is being built with OpenTofu, cloud-init and Ansible and a planned controlled GitHub Actions pipeline with AWS state. Planned K3s runs three control-plane VMs with embedded etcd, Cilium, Hubble and evaluation of Tetragon. Standalone VMs and LXC remain available. Application placement is based on requirements. PBS and NAS provide independent off-site backup paths. Target platform · planned layers are marked. Place each application according to its requirements. PBS + NAS retain independent off-site recovery paths.</desc>
+  <defs><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8793a0"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6cb6ff"/></marker></defs>
+  <rect x="0.75" y="61.75" width="638.5" height="719.5" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5"/>
+  <rect x="24" y="85" width="592" height="134" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+  <text x="40" y="111" text-anchor="start" font-size="18" font-weight="650" fill="#9198a1">Existing foundation</text>
+  <rect x="40" y="123" width="560" height="81" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.6"/>
+  <text x="320.0" y="157.42" text-anchor="middle" font-size="24" font-weight="650" fill="#e6edf3">Three Proxmox VE hosts</text>
+  <text x="320.0" y="182.42" text-anchor="middle" font-size="18" font-weight="400" fill="#9198a1">Local SSDs · segmented UniFi network</text>
+  <path d="M320 219 V244" fill="none" stroke="#6cb6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="244" width="592" height="110" rx="8" fill="#172c41" stroke="#6cb6ff" stroke-width="1.7"/>
+  <text x="40" y="271" text-anchor="start" font-size="18" font-weight="650" fill="#6cb6ff">Phase 4 · infrastructure provisioning</text>
+  <text x="320" y="301" text-anchor="middle" font-size="21" font-weight="650" fill="#e6edf3">OpenTofu → cloud-init → Ansible</text>
+  <text x="320" y="326" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">Controlled CI/CD (planned) · AWS state backend</text>
+  <path d="M320 354 V382 M166 382 H474 M166 382 V405 M474 382 V405" fill="none" stroke="#6cb6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="405" width="284" height="228" rx="8" fill="#151b23" stroke="#6cb6ff" stroke-width="1.7" stroke-dasharray="7 5"/>
+  <text x="166" y="435" text-anchor="middle" font-size="23" font-weight="650" fill="#6cb6ff">K3s cluster</text>
+  <text x="166" y="460" text-anchor="middle" font-size="17" font-weight="600" fill="#9198a1">Planned</text>
+  <rect x="40" y="475" width="252" height="69" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.6"/>
+  <text x="166.0" y="502.6" text-anchor="middle" font-size="20" font-weight="650" fill="#e6edf3">3 control-plane VMs</text>
+  <text x="166.0" y="526.6" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">Embedded etcd</text>
+  <text x="166" y="570" text-anchor="middle" font-size="18" font-weight="600" fill="#e6edf3">Cilium networking / policy</text>
+  <text x="166" y="594" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">Hubble flow visibility</text>
+  <text x="166" y="616" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">Evaluate Tetragon</text>
+  <rect x="332" y="405" width="284" height="228" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+  <text x="474" y="435" text-anchor="middle" font-size="22" font-weight="650" fill="#e6edf3">Standalone guests</text>
+  <text x="474" y="460" text-anchor="middle" font-size="17" font-weight="600" fill="#9198a1">Existing and future</text>
+  <rect x="348" y="475" width="252" height="69" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.6"/>
+  <text x="474.0" y="502.6" text-anchor="middle" font-size="20" font-weight="650" fill="#e6edf3">VMs and LXCs</text>
+  <text x="474.0" y="526.6" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">Run where appropriate</text>
+  <text x="474" y="570" text-anchor="middle" font-size="18" font-weight="600" fill="#e6edf3">Workloads with separate</text>
+  <text x="474" y="594" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">isolation or operational</text>
+  <text x="474" y="616" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">requirements</text>
+  <path d="M166 633 V659 H474 V633 M320 659 V679" fill="none" stroke="#6cb6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="679" width="592" height="79" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.6"/>
+  <text x="320.0" y="712.26" text-anchor="middle" font-size="22" font-weight="650" fill="#e6edf3">Application and AI workloads</text>
+  <text x="320.0" y="736.26" text-anchor="middle" font-size="17" font-weight="400" fill="#9198a1">NetworkWatch · n8n · agents · supporting services</text>
+</svg>

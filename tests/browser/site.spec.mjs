@@ -1,6 +1,6 @@
 // Browser smoke and accessibility tests.
 //
-// Builds an isolated copy of the site with one published fixture article,
+// Builds an isolated copy of the site with published fixture articles,
 // serves it with the production response headers (including the Content
 // Security Policy) from tests/helpers/static-server.mjs, and drives Chromium
 // with Playwright:
@@ -26,6 +26,7 @@ import { startStaticServer } from '../helpers/static-server.mjs';
 const AXE_SOURCE = await readFile(createRequire(import.meta.url).resolve('axe-core'), 'utf8');
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const ARTICLE = '/blog/browser-fixture/';
+const DIAGRAM_ARTICLE = '/blog/diagram-fixture/';
 const PAGES = ['/', '/blog/', '/projects/', '/about/', ARTICLE, '/no-such-page/'];
 const VIEWPORTS = { mobile: { width: 375, height: 740 }, desktop: { width: 1280, height: 800 } };
 
@@ -55,6 +56,12 @@ const FIXTURE = article(
 		`|${'---|'.repeat(8)}`,
 		`| ${Array.from({ length: 8 }, (_, i) => `averylongunbreakablecellvalue${i}`).join(' | ')} |`,
 		'',
+		'## Compact table',
+		'',
+		'| Technology | Purpose |',
+		'| --- | --- |',
+		'| DNS | Name resolution |',
+		'',
 		'<figure>',
 		'',
 		'![A one-pixel test image](./pixel.png)',
@@ -66,6 +73,32 @@ const FIXTURE = article(
 	].join('\n'),
 );
 
+const DIAGRAM_FIXTURE = article(
+	{
+		title: 'Theme-aware diagram fixture',
+		description: 'Exercises light and dark images in Markdown under the site CSP.',
+		draft: false,
+		pubDate: '2020-01-01',
+	},
+	[
+		'<figure class="article-diagram">',
+		'<div class="diagram-light">',
+		'',
+		'![Example diagram](./diagram-light.svg)',
+		'',
+		'</div>',
+		'<div class="diagram-dark">',
+		'',
+		'![Example diagram](./diagram-dark.svg)',
+		'',
+		'</div>',
+		'<figcaption>Theme-aware diagram caption.</figcaption>',
+		'</figure>',
+	].join('\n'),
+);
+const testDiagram = (fill) =>
+	`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48"><rect width="64" height="48" fill="${fill}"/></svg>`;
+
 let project;
 let server;
 let browser;
@@ -75,6 +108,9 @@ before(async () => {
 		files: {
 			'src/content/blog/browser-fixture/index.md': FIXTURE,
 			'src/content/blog/browser-fixture/pixel.png': TINY_PNG,
+			'src/content/blog/diagram-fixture/index.md': DIAGRAM_FIXTURE,
+			'src/content/blog/diagram-fixture/diagram-light.svg': testDiagram('#ffffff'),
+			'src/content/blog/diagram-fixture/diagram-dark.svg': testDiagram('#0d1117'),
 		},
 	});
 	const build = await project.run('npm', ['run', 'build']);
@@ -287,8 +323,9 @@ describe('article rendering', () => {
 			assert.ok(colours, 'Prism token found');
 			assert.notEqual(colours[0], colours[1], 'tokens are coloured by the stylesheet');
 
-			const table = page.locator('main table');
-			assert.equal(await table.count(), 1);
+			const tables = page.locator('main table');
+			assert.equal(await tables.count(), 2);
+			const table = tables.first();
 			assert.equal(await table.getAttribute('tabindex'), '0', 'a scrolling table is keyboard-focusable');
 			const tableScroll = await table.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
 			assert.ok(tableScroll.scroll > tableScroll.client, 'the wide table scrolls inside its box');
@@ -308,6 +345,78 @@ describe('article rendering', () => {
 			await context.close();
 		}
 	});
+
+	for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+		it(`centers compact tables at ${name} width without clipping cells`, async () => {
+			const { context, page, problems } = await open(ARTICLE, { viewport });
+			try {
+				const compact = page.locator('main table').last();
+				const bounds = await compact.evaluate((el) => {
+					const prose = el.closest('.prose').getBoundingClientRect();
+					const first = el.querySelector('th:first-child').getBoundingClientRect();
+					const last = el.querySelector('th:last-child').getBoundingClientRect();
+					return {
+						left: first.left - prose.left,
+						right: prose.right - last.right,
+						scroll: el.scrollWidth,
+						client: el.clientWidth,
+					};
+				});
+				assert.ok(bounds.left > 0 && bounds.right > 0, 'table has space on both sides');
+				assert.ok(Math.abs(bounds.left - bounds.right) <= 2, `cells are centered: ${JSON.stringify(bounds)}`);
+				assert.equal(bounds.scroll, bounds.client, 'compact table does not need scrolling');
+				assert.deepEqual(problems, []);
+			} finally {
+				await context.close();
+			}
+		});
+	}
+});
+
+describe('theme-aware article diagrams', () => {
+	async function checkDiagram(page, scheme) {
+		const figure = page.locator('main figure.article-diagram');
+		const visible = figure.locator(`.diagram-${scheme} img`);
+		const hidden = figure.locator(`.diagram-${scheme === 'light' ? 'dark' : 'light'} img`);
+		assert.equal(await figure.count(), 1);
+		assert.equal(await figure.locator('img').count(), 2, 'both SVGs are rendered');
+		assert.equal(await figure.getByRole('img', { name: 'Example diagram' }).count(), 1, 'only the active diagram is accessible');
+		assert.equal(await visible.isVisible(), true);
+		assert.equal(await hidden.isVisible(), false);
+		assert.equal(await figure.locator('figcaption').textContent(), 'Theme-aware diagram caption.');
+		assert.notEqual(await visible.getAttribute('src'), await hidden.getAttribute('src'), 'distinct theme assets');
+		await visible.scrollIntoViewIfNeeded();
+		await visible.evaluate((img) => img.decode());
+		assert.ok(await visible.evaluate((img) => img.naturalWidth > 0), 'active diagram loads');
+	}
+
+	it('uses the selected theme even when it differs from the system scheme', async () => {
+		const { context, page, problems } = await open(DIAGRAM_ARTICLE, { colorScheme: 'dark' });
+		try {
+			await checkDiagram(page, 'dark');
+			await page.locator('[data-theme-toggle]').click();
+			await checkDiagram(page, 'light');
+			await page.reload();
+			await checkDiagram(page, 'light');
+			await page.locator('[data-theme-toggle]').click();
+			await checkDiagram(page, 'dark');
+			assert.deepEqual(problems, []);
+		} finally {
+			await context.close();
+		}
+	});
+
+	for (const colorScheme of ['light', 'dark']) {
+		it(`follows the ${colorScheme} system scheme without JavaScript`, async () => {
+			const { context, page, problems } = await open(DIAGRAM_ARTICLE, { javaScriptEnabled: false, colorScheme });
+			try {
+				await checkDiagram(page, colorScheme);
+				assert.deepEqual(problems, []);
+			} finally {
+				await context.close();
+			}
+		});
+	}
 });
 
 describe('accessibility (axe-core, WCAG 2.2 A and AA)', () => {
